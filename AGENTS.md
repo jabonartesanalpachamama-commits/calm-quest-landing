@@ -21,3 +21,5 @@
 
 - Home and Testimonios share NewsletterSection; newsletter-subscribe validates consent and inserts only, while database normalization and serialized duplicate suppression prevent membership disclosure; why: subscriptions stay private and no email is sent.
 - NewsletterSection stacks copy above a cropped-margin, complete portrait below 768px; tablet and desktop retain the existing bottom-right banner composition; why: mobile needs a legible full-width form and a large figure without obscuring consent.
+
+- The unlinked noindex cover proposal reuses HomeSections without changing Home rendering; its header and CSS are route-local so experiments never restyle the live pages.

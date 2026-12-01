@@ -375,6 +375,18 @@ const Philosophy = () => {
 
 /* ───────────── Página ───────────── */
 
+/** Identical shared sections below the Home hero. */
+export const HomeSections = () => <>
+        <LogoMarquee />
+        <PhraseBand />
+        <Companion />
+        <StartSelector />
+        <Philosophy />
+        <ResenaStatic id="luii-gomez" />
+
+        <NewsletterSection sourcePage="home" />
+</>;
+
 const PortalHome = () => {
   const { settings, palette } = useVisualSettings();
   const [freeClassOpen, setFreeClassOpen] = useState(false);
@@ -392,14 +404,7 @@ const PortalHome = () => {
 
       <main className="flex-grow bg-background">
         <Hero />
-        <LogoMarquee />
-        <PhraseBand />
-        <Companion />
-        <StartSelector />
-        <Philosophy />
-        <ResenaStatic id="luii-gomez" />
-
-        <NewsletterSection sourcePage="home" />
+        <HomeSections />
       </main>
 
       <SiteFooter palette={palette} />
