@@ -7,6 +7,7 @@ import { NAV_LEFT, NAV_RIGHT } from '@/components/Header';
 import SiteFooter from '@/components/SiteFooter';
 import Seo from '@/components/Seo';
 import { useVisualSettings } from '@/hooks/useVisualSettings';
+import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { getWhatsAppUrl } from '@/lib/utils';
 import logo from '@/assets/santosha-logo-blanco.png';
 import desktopPhoto from '@/assets/fransury-almohada-1920.webp.asset.json';
@@ -17,6 +18,7 @@ import './propuesta-portada.css';
 const words = [['Un', 'lugar', 'para'], ['volver', 'a', 'ti.']];
 const links = [...NAV_LEFT, ...NAV_RIGHT];
 export default function PropuestaPortada() {
+  useSmoothScroll();
   const reduce = useReducedMotion();
   const { palette } = useVisualSettings();
   const [light, setLight] = useState(false);
