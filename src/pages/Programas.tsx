@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import AiChatWidget from "@/components/AiChatWidget";
 import Header from "@/components/Header";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -12,25 +12,9 @@ import { PROGRAMS } from "@/data/programas";
 import { ProgramLink, ProgramPhoto } from "@/components/reactbits/ProgramPhoto";
 
 
-const useDesktop = () => {
-  const [d, setD] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
-  useEffect(() => {
-    const m = window.matchMedia("(min-width: 768px)");
-    const on = () => setD(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return d;
-};
-
 const ENTER = { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const };
 
 const ProgramCard = ({ p, i, reduce }: { p: (typeof PROGRAMS)[number]; i: number; reduce: boolean }) => {
-  const mediaRef = useRef<HTMLDivElement>(null);
-  const desktop = useDesktop();
-  const parallax = desktop && !reduce;
-  const { scrollYProgress } = useScroll({ target: mediaRef, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   const enter = (delay: number) => reduce ? {} : {
     initial: { opacity: 0, y: 40 },
     whileInView: { opacity: 1, y: 0 },
@@ -40,10 +24,10 @@ const ProgramCard = ({ p, i, reduce }: { p: (typeof PROGRAMS)[number]; i: number
   return (
     <article className="program-card group grid grid-cols-1 md:grid-cols-2 bg-brand-cream p-2">
       <motion.div {...enter(0)} className={i % 2 === 1 ? "md:order-2" : ""}>
-        <div ref={mediaRef} className="program-card-media relative h-60 md:h-full md:min-h-[443px] overflow-hidden">
-          <motion.div className={parallax ? "absolute inset-x-0 top-[-6%] h-[112%]" : "absolute inset-0"} style={parallax ? { y } : undefined}>
+        <div className="program-card-media relative h-60 md:h-full md:min-h-[443px] overflow-hidden">
+          <div className="absolute inset-0">
             <ProgramPhoto item={p} first={i === 0} sizes="(min-width: 768px) 600px, 100vw" className="program-card-photo" />
-          </motion.div>
+          </div>
         </div>
       </motion.div>
       <motion.div {...enter(0.1)} className="flex flex-col justify-center gap-5 p-6 md:p-12 lg:p-14">
@@ -64,6 +48,7 @@ const ProgramCard = ({ p, i, reduce }: { p: (typeof PROGRAMS)[number]; i: number
 const Programas = () => {
   const { settings, palette } = useVisualSettings();
   const reduce = useReducedMotion();
+  useSmoothScroll();
   return (
     <div className="min-h-screen relative flex flex-col pb-20 md:pb-0">
       <Seo

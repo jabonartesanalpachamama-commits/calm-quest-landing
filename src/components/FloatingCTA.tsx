@@ -67,7 +67,7 @@ const FloatingCTA = ({
 
   const openForm = () => {
     if (scrollTo) {
-      document.querySelector(scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      { const el = document.querySelector(scrollTo) as HTMLElement | null; if (el && window.__lenis) window.__lenis.scrollTo(el); else el?.scrollIntoView({ behavior: "smooth", block: "start" }); }
       return;
     }
     setFreeClassOpen(true);

@@ -544,3 +544,9 @@
 .lux .program-card { border-radius: 24px; }
 .lux .program-card-media { border-radius: 16px; }
 .lux .program-chip { border-radius: 9999px; background: hsl(var(--brand-mauve) / .1); color: hsl(var(--brand-ink)); padding: 4px 12px; font-family: var(--font-body); font-size: 12px; letter-spacing: .02em; text-transform: none; }
+
+/* Lenis (smooth scroll, solo /programas) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
