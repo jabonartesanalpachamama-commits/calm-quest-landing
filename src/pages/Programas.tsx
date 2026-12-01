@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import AiChatWidget from "@/components/AiChatWidget";
 import Header from "@/components/Header";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -8,11 +8,11 @@ import SiteFooter from "@/components/SiteFooter";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
 import { fadeUp } from "@/components/landing";
 import { PROGRAMS } from "@/data/programas";
-import ScrollStack, { ScrollStackItem } from "@/components/reactbits/ScrollStack";
 import { ProgramLink, ProgramPhoto } from "@/components/reactbits/ProgramPhoto";
 
 const Programas = () => {
   const { settings, palette } = useVisualSettings();
+  const reduce = useReducedMotion();
   return (
     <div className="min-h-screen relative flex flex-col pb-20 md:pb-0">
       <Seo
@@ -33,21 +33,37 @@ const Programas = () => {
             </motion.p>
           </motion.div>
         </section>
-        <div id="lista-programas" className="scroll-mt-28">
-          <ScrollStack useWindowScroll smoothScroll={false} baseScale={0.95} itemScale={0.05}>
+        <div id="lista-programas" className="scroll-mt-28 px-4 md:px-6 pb-20 md:pb-28">
+          <div className="programs-list mx-auto flex max-w-[1200px] flex-col gap-4 md:gap-6">
             {PROGRAMS.map((p, i) => (
-              <ScrollStackItem key={p.href} itemClassName="rb-stack-card">
-                <div className="min-h-0 overflow-hidden"><ProgramPhoto item={p} first={i === 0} sizes="(min-width: 768px) 45vw, 100vw" /></div>
-                <div className="rb-stack-copy">
-                  <p className="text-brand-mauve">{p.subtitle}</p>
-                  <h2 className="rb-heading rb-stack-title">{p.title}</h2>
-                  <p>{p.desc}</p>
-                  <p className="text-brand-mauve">{p.features.join(" · ")}</p>
+              <motion.div
+                key={p.href}
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+              >
+              <article className="program-card group grid grid-cols-1 md:grid-cols-2 bg-brand-cream p-2">
+                <div className={`program-card-media relative h-60 md:h-auto md:min-h-[443px] overflow-hidden ${i % 2 === 1 ? "md:order-2" : ""}`}>
+                  <ProgramPhoto item={p} first={i === 0} sizes="(min-width: 768px) 600px, 100vw" className="program-card-photo absolute inset-0" />
+                </div>
+                <div className="flex flex-col justify-center gap-5 p-6 md:p-12 lg:p-14">
+                  <h2 className="program-card-title text-foreground">{p.title}</h2>
+                  <ul className="flex flex-wrap gap-2" aria-label="Características">
+                    {p.features.map(f => (
+                      <li key={f} className="program-chip">{f}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-2 space-y-2" style={{ fontFamily: "var(--font-body)" }}>
+                    <p className="text-brand-mauve">{p.subtitle}</p>
+                    <p className="text-muted-foreground leading-relaxed">{p.desc}</p>
+                  </div>
                   <ProgramLink item={p} />
                 </div>
-              </ScrollStackItem>
+              </article>
+              </motion.div>
             ))}
-          </ScrollStack>
+          </div>
         </div>
         <section className="px-6 py-16 md:py-24 text-center border-t border-border">
           <p className="text-[10px] uppercase tracking-[0.35em] text-brand-mauve">Clases privadas por videollamada</p>

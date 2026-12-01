@@ -532,3 +532,15 @@
   .svc-hero-heading { bottom: max(56px, calc(100% - (100svh - var(--svc-header-height, 105px) - 32px))); }
   .lux .svc-hero-copy p { line-height: 1.5; }
 }
+
+/* /programas cards (Latos-style layout) */
+.lux h2.program-card-title { font-family: var(--font-heading); font-weight: 300; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; overflow-wrap: break-word; }
+.program-card { transition: transform .6s ease; }
+.program-card-photo { transition: transform .6s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .program-card:hover { transform: translateY(-2px); }
+  .program-card:hover .program-card-photo { transform: scale(1.03); }
+}
+.lux .program-card { border-radius: 24px; }
+.lux .program-card-media { border-radius: 16px; }
+.lux .program-chip { border-radius: 9999px; background: hsl(var(--brand-mauve) / .1); color: hsl(var(--brand-ink)); padding: 4px 12px; font-family: var(--font-body); font-size: 12px; letter-spacing: .02em; text-transform: none; }
