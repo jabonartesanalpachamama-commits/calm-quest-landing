@@ -220,7 +220,13 @@ const CursoIniciacionYoga = () => {
         jsonLd={JSONLD}
       />
       {/* El botón del asistente sube en móvil para no quedar encima de la barra fija de esta página. */}
-      <style>{`@media (max-width: 859px) {
+      <style>{`
+        .curso-hero-photo { --curso-photo-wall: 234 233 229; background-color: rgb(var(--curso-photo-wall)); }
+        .curso-hero-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 80px; pointer-events: none; background: linear-gradient(to top, hsl(var(--brand-ink)), hsl(var(--brand-ink) / 0)); }
+        @media (min-width: 768px) {
+          .curso-hero-photo::after { inset: 0 auto 0 0; width: 100px; height: auto; background: linear-gradient(to right, hsl(var(--brand-ink)), hsl(var(--brand-ink) / 0)); }
+        }
+        @media (max-width: 859px) {
         .curso-chat .bottom-5 { bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important; }
         .curso-chat .bottom-24, .curso-chat [class*="bottom-[5.5rem]"] { bottom: calc(10rem + env(safe-area-inset-bottom)) !important; }
       }`}</style>
@@ -228,10 +234,9 @@ const CursoIniciacionYoga = () => {
 
       <main className="flex-grow">
         {/* 1) Hero */}
-        <section className="relative overflow-hidden min-h-[560px] md:min-h-[620px] flex items-center bg-brand-ink">
+        <section className="relative overflow-hidden min-h-[560px] md:min-h-[620px] flex flex-col md:flex-row items-center bg-brand-ink">
           <RevealImage src={HERO_IMAGE} alt="Fransury González practicando yoga con bloques sobre un tapete de corcho" eager
-            className="absolute inset-0 md:left-1/2" imgClassName="object-cover object-[50%_25%]" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-ink via-brand-ink/85 to-brand-ink/50 md:via-brand-ink/70 md:to-brand-ink/5" />
+            className="curso-hero-photo relative w-full aspect-[1122/1402] shrink-0 md:absolute md:inset-y-0 md:right-0 md:w-1/2 md:aspect-auto" imgClassName="object-contain object-right-bottom !transform-none" />
           <motion.div initial={REDUCED_MOTION ? false : "hidden"} animate="show" variants={stagger(0.1)}
             className="relative w-full max-w-6xl mx-auto px-6 py-16 md:py-24 text-primary-foreground">
             <div className="max-w-xl space-y-6">
