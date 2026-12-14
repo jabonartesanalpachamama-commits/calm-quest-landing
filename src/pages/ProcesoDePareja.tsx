@@ -36,8 +36,8 @@ const FOR_WHOM = [
 ];
 
 const FAQS = [
-  { q: "¿La terapia de pareja es presencial?", a: "Mis sesiones son virtuales, por Google Meet. Cada uno puede conectarse desde donde esté." },
-  { q: "¿Tienen que asistir los dos?", a: "Las sesiones de pareja son una sesión virtual compartida, en la que están presentes los dos. En el paquete de 4 sesiones, cada uno tiene además un espacio individual conmigo." },
+  { q: "¿La terapia de pareja es presencial?", a: "Pueden elegir. Puedo atenderlos virtualmente, por Google Meet, y cada uno se conecta desde donde esté, o de forma presencial en Medellín, en la Calle 51 #64B-21, Edificio Vivaldi, apartamento 1603. Lo coordinamos por WhatsApp al agendar." },
+  { q: "¿Tienen que asistir los dos?", a: "Las sesiones de pareja son una sesión compartida, virtual o presencial, en la que están presentes los dos. En el paquete de 4 sesiones, cada uno tiene además un espacio individual conmigo." },
   { q: "¿Cuántas sesiones necesitamos?", a: "Para iniciar un proceso de pareja recomiendo mínimo 3 sesiones, para tener tiempo de conocernos, mirar lo que está pasando entre ustedes y empezar a construir cambios juntos." },
   { q: "¿Lo que contamos es confidencial?", a: "Todo lo que hablamos en sesión es confidencial. Cuidar lo que me confían es parte esencial de mi trabajo, y trato sus datos personales conforme a la Ley 1581 de 2012." },
   { q: "¿Atiendes crisis o emergencias?", a: "Mi consulta no es un servicio de urgencias. Si hay riesgo para alguno de los dos, llamen al 123 o acudan al servicio de urgencias más cercano: la seguridad de ambos es lo primero." },
@@ -48,7 +48,7 @@ const SERVICE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Psicoterapia de pareja",
-  serviceType: "Psicoterapia de pareja en línea",
+  serviceType: "Psicoterapia de pareja",
   provider: { "@type": "Person", name: "Fransury González", jobTitle: "Psicóloga" },
   offers: [
     { "@type": "Offer", name: "1 sesión", price: "80", priceCurrency: "USD" },
@@ -68,8 +68,8 @@ const ProcesoDePareja = () => {
   return (
     <div className={`min-h-screen ${palette.background} ${palette.foreground} relative flex flex-col pb-20 md:pb-0`}>
       <Seo
-        title="Psicoterapia de pareja online | SantoSha"
-        description="Psicoterapia de pareja virtual con la psicóloga Fransury González. Sesiones por Google Meet para ambos en la misma sesión."
+        title="Psicoterapia de pareja | SantoSha"
+        description="Psicoterapia de pareja con la psicóloga Fransury González. Sesiones virtuales por Google Meet o presenciales en Medellín, con ambos en la misma sesión."
         path="/proceso-de-pareja"
         jsonLd={[faqJsonLd(FAQS), SERVICE_JSONLD]}
       />
@@ -79,7 +79,7 @@ const ProcesoDePareja = () => {
       <main className="flex-grow">
         <ServiceHero title="Terapia de pareja" subtitle="¿Por qué siempre discutimos por lo mismo?"
           image={{ src: parejaManos, srcSet: `${parejaManos900} 900w, ${parejaManos} 1657w`, alt: "Dos manos entrelazadas sobre una sábana clara", width: 1657, height: 1800, position: "object-[45%_40%]" }}
-          meta={[[Monitor, "100% virtual"], [Video, "Google Meet"]]}
+          meta={[[Monitor, "Virtual y presencial"], [Video, "Google Meet"]]}
           primary={{ text: "Ver opciones de consulta", target: "#tarifas" }}
           secondary={{ text: "Escríbeme por WhatsApp", href: WA_URL }}>
           <p>

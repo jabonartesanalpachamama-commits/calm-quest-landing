@@ -51,7 +51,10 @@ const SiteFooter = (_props: SiteFooterProps) => (
           <h2 className={TITLE}>Contacto</h2>
           <ul className="space-y-1.5">
             <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={LINK}>WhatsApp</a></li>
-            <li className="text-brand-cream/90">Atención virtual por Google Meet</li>
+            <li className="text-brand-cream/90">+57 310 567 9517</li>
+            <li className="text-brand-cream/90">Atención virtual por Google Meet y presencial en Medellín</li>
+            <li className="text-brand-cream/90">Calle 51 #64B-21, Edificio Vivaldi, apto. 1603, Medellín</li>
+            <li className="text-brand-cream/90">Lunes a viernes, 8:00 a. m. a 4:00 p. m.</li>
           </ul>
         </div>
       </nav>

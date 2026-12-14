@@ -37,23 +37,6 @@ const LABEL = "block text-[10px] uppercase tracking-[0.35em] text-brand-mauve";
 const POPUP_KEY = "santosha_free_popup_seen";
 const WHATSAPP_HREF = getWhatsAppUrl("Hola Fransury, quiero información para agendar una sesión.");
 
-const SITE = "https://santoshayoga.com.co";
-const HOME_JSONLD = [
-  { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`, name: "SantoSha", url: `${SITE}/`, inLanguage: "es-CO" },
-  {
-    "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": `${SITE}/#organization`,
-    name: "SantoSha", url: `${SITE}/`, image: `${SITE}/fransury-retrato.webp`,
-    description: "Psicoterapia, terapia de pareja, Kundalini Yoga y meditación 100 % online, desde Medellín para todo el mundo.",
-    address: { "@type": "PostalAddress", addressLocality: "Medellín", addressRegion: "Antioquia", addressCountry: "CO" },
-    areaServed: "Worldwide", availableLanguage: "es",
-  },
-  {
-    "@context": "https://schema.org", "@type": "Person", "@id": `${SITE}/#fransury`,
-    name: "Fransury González", jobTitle: "Psicóloga y maestra de Kundalini Yoga", url: `${SITE}/quien-soy`,
-    worksFor: { "@id": `${SITE}/#organization` },
-  },
-];
-
 const useMedia = (q: string) => {
   const [m, setM] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
   useEffect(() => {
@@ -396,9 +379,8 @@ const PortalHome = () => {
     <div className="min-h-screen relative flex flex-col">
       <Seo
         title="Psicoterapia y yoga con Fransury González | SantoSha"
-        description="Psicoterapia individual y de pareja online con Fransury González, psicóloga y maestra de Kundalini Yoga. Yoga y meditación 1:1 en SantoSha."
+        description="Psicoterapia individual y de pareja, en línea o presencial en Medellín, con Fransury González, psicóloga y maestra de Kundalini Yoga."
         path="/"
-        jsonLd={HOME_JSONLD}
       />
       <Header palette={palette} brandName={settings?.brandName} />
 

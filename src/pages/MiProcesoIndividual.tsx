@@ -39,7 +39,7 @@ const FOR_WHOM = [
 ];
 
 const FAQS = [
-  { q: "¿La terapia es presencial?", a: "Mis sesiones son virtuales, por Google Meet. Puedes conectarte desde donde estés, en un lugar donde te sientas a gusto y puedas hablar con libertad." },
+  { q: "¿La terapia es presencial?", a: "Tú eliges. Puedo atenderte virtualmente, por Google Meet, desde donde estés, o de forma presencial en Medellín, en la Calle 51 #64B-21, Edificio Vivaldi, apartamento 1603. Lo coordinamos por WhatsApp al agendar." },
   { q: "¿Una sesión dura más de una hora?", a: "Sí, cada sesión dura entre 60 y 75 minutos. Así tenemos tiempo para ir a fondo, sin afán." },
   { q: "¿Necesito saber qué quiero trabajar antes de empezar?", a: "Puedes llegar con una sola frase, o solo con la sensación de que algo necesita atención. Lo vamos aclarando juntos durante la sesión." },
   { q: "¿Lo que cuento es confidencial?", a: "Todo lo que hablamos en sesión es confidencial. Cuidar lo que me confías es parte esencial de mi trabajo, y trato tus datos personales conforme a la Ley 1581 de 2012." },
@@ -72,8 +72,8 @@ const MiProcesoIndividual = () => {
   return (
     <div className={`min-h-screen ${palette.background} ${palette.foreground} relative flex flex-col pb-20 md:pb-0`}>
       <Seo
-        title="Acompañamiento individual en psicoterapia online | SantoSha"
-        description="Psicoterapia individual virtual con la psicóloga Fransury González. Sesiones por Google Meet de 60 a 75 minutos."
+        title="Acompañamiento individual en psicoterapia | SantoSha"
+        description="Psicoterapia individual con la psicóloga Fransury González. Sesiones de 60 a 75 minutos, virtuales por Google Meet o presenciales en Medellín."
         path="/mi-proceso-individual"
         jsonLd={[faqJsonLd(FAQS), SERVICE_JSONLD]}
       />
@@ -83,7 +83,7 @@ const MiProcesoIndividual = () => {
       <main className="flex-grow">
         <ServiceHero title="Acompañamiento individual" subtitle="Comprende el para qué."
           image={{ src: sessionPhoto, alt: "Fransury González sonriendo en un sillón beige con su libreta, frente a una consultante desenfocada", width: 1122, height: 1402, position: "object-[62%_30%]" }}
-          meta={[[Monitor, "100% virtual"], [Video, "Google Meet"], [Clock, "60 a 75 minutos"]]}
+          meta={[[Monitor, "Virtual y presencial"], [Video, "Google Meet"], [Clock, "60 a 75 minutos"]]}
           primary={{ text: "Ver opciones de consulta", target: "#tarifas" }}
           secondary={{ text: "Escríbeme por WhatsApp", href: WA_URL }}>
           <p>Todo lo que atravesamos tiene un propósito y un aprendizaje, incluso cuando duele o incomoda. Entiende tu para qué y transítalo en paz, aunque hoy estés en medio de tu propio caos.</p>

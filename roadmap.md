@@ -29,3 +29,5 @@
 
 - [x] Add isolated noindex cover proposal with preserved original and responsive WebP assets, shared unchanged Home sections and route-local animated header.
 - [x] Verify timed and scroll captures at 1280x800 and real mobile/touch 390x844, inspect both seven-frame sheets, pixel contrast >=7.58 title / >=9.19 subtitle, reduced motion, mobile menu/Escape and identical seven below-hero Home sections; three tests passed, no runtime exceptions. Mobile bottom inset reduced to 24px to avoid face overlap; tracking stays neutral under platform typography constraints. Commit without publishing.
+
+- [x] Update only the six requested contact/SEO files; seven structured contact tests pass, Home has one graph, QuienSoy identity and therapy FAQs/footer verified on mobile without overflow or runtime errors. Commit without publishing.

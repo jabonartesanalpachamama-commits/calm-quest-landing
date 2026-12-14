@@ -23,3 +23,5 @@
 - NewsletterSection stacks copy above a cropped-margin, complete portrait below 768px; tablet and desktop retain the existing bottom-right banner composition; why: mobile needs a legible full-width form and a large figure without obscuring consent.
 
 - The unlinked noindex cover proposal reuses HomeSections without changing Home rendering; its header and CSS are route-local so experiments never restyle the live pages.
+
+- Home uses only the static index.html WebSite/Person/ProfessionalService graph, without a second Seo graph; why: duplicate business entities can contradict contact details.

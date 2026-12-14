@@ -49,6 +49,9 @@ const STATS = [
 const PERSON_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://santoshayoga.com.co/#fransury",
+  telephone: "+573105679517",
+  sameAs: ["https://www.instagram.com/fransury.psicologiayyoga/"],
   name: "Fransury González",
   jobTitle: "Psicóloga y maestra de Kundalini Yoga",
   url: "https://santoshayoga.com.co/quien-soy",
