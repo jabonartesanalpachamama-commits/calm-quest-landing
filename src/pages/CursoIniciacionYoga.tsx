@@ -11,7 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { getWhatsAppUrl } from "@/lib/utils";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
 import cursoHero from "@/assets/curso-hero.png.asset.json";
-import fransuryAcompana from "@/assets/fransury-acompana.webp";
+import fransuryYogaCurso from "@/assets/fransury-yoga-curso.webp";
 import { RevealImage } from "@/components/landing/ScrollReveal";
 import { fadeUp, inView, REDUCED_MOTION, RevealTitle } from "@/components/landing";
 
@@ -316,7 +316,7 @@ const CursoIniciacionYoga = () => {
         <section className="px-6 py-16 md:py-24 bg-brand-cream">
           <div className="max-w-5xl mx-auto grid min-[860px]:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center">
             <motion.div {...inView} variants={fadeUp} className="w-full max-w-[340px] min-[860px]:max-w-none mx-auto aspect-square min-[860px]:aspect-[4/5] overflow-hidden">
-              <img src={fransuryAcompana} alt="Fransury González" loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: "50% 20%" }} />
+              <img src={fransuryYogaCurso} alt="Fransury González, psicóloga y maestra de Kundalini Yoga" loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: "50% 30%" }} />
             </motion.div>
             <div className="space-y-6">
               <SectionHead center={false} eyebrow="Quién te acompaña" title="Fransury González" />
