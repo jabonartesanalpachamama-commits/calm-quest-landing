@@ -24,6 +24,7 @@ export type Database = {
           page_slug: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           conversation?: Json | null
@@ -47,15 +48,16 @@ export type Database = {
       cms_forms: {
         Row: {
           created_at: string | null
-          fields: Json
+          fields: NonNullable<Json>
           id: string
           name: string
           redirect_url: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           name: string
           redirect_url?: string | null
@@ -63,7 +65,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           name?: string
           redirect_url?: string | null
@@ -76,16 +78,17 @@ export type Database = {
           created_at: string | null
           id: string
           published: boolean | null
-          sections: Json
+          sections: NonNullable<Json>
           slug: string
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
           published?: boolean | null
-          sections?: Json
+          sections?: NonNullable<Json>
           slug: string
           title: string
           updated_at?: string | null
@@ -94,7 +97,7 @@ export type Database = {
           created_at?: string | null
           id?: string
           published?: boolean | null
-          sections?: Json
+          sections?: NonNullable<Json>
           slug?: string
           title?: string
           updated_at?: string | null
@@ -114,6 +117,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -145,40 +149,42 @@ export type Database = {
           created_at: string | null
           key: string
           updated_at: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           key: string
           updated_at?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           created_at?: string | null
           key?: string
           updated_at?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
       cms_submissions: {
         Row: {
           created_at: string | null
-          data: Json
+          data: NonNullable<Json>
           form_id: string | null
           id: string
           page_slug: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
-          data?: Json
+          data?: NonNullable<Json>
           form_id?: string | null
           id?: string
           page_slug?: string | null
         }
         Update: {
           created_at?: string | null
-          data?: Json
+          data?: NonNullable<Json>
           form_id?: string | null
           id?: string
           page_slug?: string | null
@@ -201,6 +207,7 @@ export type Database = {
           id: string
           source_page: string
         }
+        ComputedFields: never
         Insert: {
           consent_at?: string
           created_at?: string
@@ -224,6 +231,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -245,6 +253,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -273,6 +282,7 @@ export type Database = {
           pais: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           consentimiento: boolean
           consentimiento_fecha?: string
@@ -306,7 +316,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      bootstrap_admin: { Args: never; Returns: boolean }
+      bootstrap_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

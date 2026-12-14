@@ -50,6 +50,13 @@
       "when": 1795466508184,
       "tag": "0006_newsletter_insert_only_browser_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797284591212,
+      "tag": "0007_restrict_cms_pages_public_reads_to_published",
+      "breakpoints": true
     }
   ]
 }
