@@ -10,7 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
-import fransuryYogaCurso from "@/assets/fransury-yoga-curso-pose.webp";
+import fransuryYogaCurso from "@/assets/fransury-yoga-curso.webp";
 import fransuryAcompana from "@/assets/fransury-acompana.webp";
 import { RevealImage } from "@/components/landing/ScrollReveal";
 import { fadeUp, inView, REDUCED_MOTION, RevealTitle } from "@/components/landing";
@@ -228,27 +228,27 @@ const CursoIniciacionYoga = () => {
 
       <main className="flex-grow">
         {/* 1) Hero */}
-        <section className="relative overflow-hidden md:min-h-[640px] flex md:items-center bg-brand-ink">
-          {/* Foto completa (1122×1040): arriba a todo el ancho en móvil; a la derecha, fundida por su borde izquierdo, en escritorio. */}
-          <div className="absolute top-0 inset-x-0 aspect-[1122/1040] md:top-auto md:left-auto md:bottom-0 md:right-0 md:w-[58%] xl:w-auto xl:h-full md:[mask-image:linear-gradient(to_right,transparent,black_140px),linear-gradient(to_bottom,transparent,black_40px)] md:[mask-composite:intersect] xl:[mask-image:linear-gradient(to_right,transparent,black_140px)]">
+        <section className="relative overflow-hidden md:min-h-[760px] flex md:items-center bg-brand-ink">
+          {/* Foto original completa (1122×1402): arriba a todo el ancho en móvil; a la derecha, fundida por su borde izquierdo, en escritorio. */}
+          <div className="absolute top-0 inset-x-0 aspect-[1122/1402] md:left-auto md:right-0 md:top-1/2 md:-translate-y-1/2 md:w-[55%] xl:top-0 xl:translate-y-0 xl:w-auto xl:h-full md:[mask-image:linear-gradient(to_right,transparent,black_140px),linear-gradient(to_bottom,transparent,black_40px,black_calc(100%-40px),transparent)] md:[mask-composite:intersect] xl:[mask-image:linear-gradient(to_right,transparent,black_140px)]">
             <RevealImage src={HERO_IMAGE} alt="Fransury González practicando yoga con bloques sobre un tapete de corcho" eager
-              className="absolute inset-0" imgClassName="object-contain object-right-bottom !transform-none" />
+              className="absolute inset-0" imgClassName="object-contain object-right !transform-none" />
             <div aria-hidden="true" className="absolute inset-0 bg-brand-mauve/10" />
-            <div aria-hidden="true" className="md:hidden absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-b from-transparent to-brand-ink" />
+            <div aria-hidden="true" className="md:hidden absolute inset-x-0 bottom-0 h-[25%] bg-gradient-to-b from-transparent to-brand-ink" />
           </div>
           <motion.div initial={REDUCED_MOTION ? false : "hidden"} animate="show" variants={stagger(0.1)}
-            className="relative w-full max-w-6xl mx-auto px-6 pt-[calc(100vw*1040/1122-26px)] pb-5 md:py-24 text-primary-foreground">
-            <div className="max-w-xl md:max-w-[38%] xl:max-w-[32.5rem] min-[1400px]:max-w-xl space-y-3 md:space-y-6">
+            className="relative w-full max-w-6xl mx-auto px-6 pt-[calc(100vw*1402/1122-26px)] pb-6 md:py-24 text-primary-foreground">
+            <div className="max-w-xl md:max-w-[40%] xl:max-w-xl space-y-3.5 md:space-y-6">
               <motion.span variants={fadeUp} className="block text-[11px] tracking-[0.3em] uppercase">Curso en vivo · 100 % virtual</motion.span>
               <RevealTitle as="h1" text="Curso de iniciación al yoga" className="text-primary-foreground" />
-              <motion.p variants={fadeUp} className="text-base md:text-lg font-light">
+              <motion.p variants={fadeUp} className="text-lg font-light">
                 Aprende yoga y meditación paso a paso, en vivo, en una comunidad cercana y conmigo como tu maestra.
               </motion.p>
-              <motion.div variants={fadeUp} className="space-y-0.5 md:space-y-1 text-[13px] md:text-sm">
+              <motion.div variants={fadeUp} className="space-y-1 text-sm">
                 <p>6 módulos · Grupo limitado por clase · 100 % virtual</p>
                 <p>Puedes pagar por módulo o anualidad.</p>
               </motion.div>
-              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 pt-1 md:pt-2">
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 pt-2">
                 <a href={`#${INSCRIPCION_ID}`} onClick={goInscripcion} className={BTN_LIGHT}>Quiero inscribirme</a>
                 <Link to="/clase-gratuita" className={BTN_LIGHT_OUTLINE}>Probar una clase gratis</Link>
               </motion.div>

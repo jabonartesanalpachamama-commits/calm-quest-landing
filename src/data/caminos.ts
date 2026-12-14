@@ -2,7 +2,7 @@ import individual from "@/assets/fransury-individual.webp";
 import pareja from "@/assets/pareja-manos.webp";
 import parejaMobile from "@/assets/pareja-manos-900.webp";
 import yoga from "@/assets/fransury-yoga-nueva.webp";
-import curso from "@/assets/fransury-yoga-curso-pose.webp";
+import curso from "@/assets/fransury-yoga-curso.webp";
 
 export const PATH_PHOTOS = {
   individual: { image: individual, position: "object-[50%_20%]", alt: "Fransury González en su espacio de acompañamiento individual" },
