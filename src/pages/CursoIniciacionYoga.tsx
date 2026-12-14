@@ -10,8 +10,8 @@ import SiteFooter from "@/components/SiteFooter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
-import cursoHero from "@/assets/curso-hero.png.asset.json";
 import fransuryYogaCurso from "@/assets/fransury-yoga-curso.webp";
+import fransuryAcompana from "@/assets/fransury-acompana.webp";
 import { RevealImage } from "@/components/landing/ScrollReveal";
 import { fadeUp, inView, REDUCED_MOTION, RevealTitle } from "@/components/landing";
 
@@ -22,7 +22,7 @@ import { fadeUp, inView, REDUCED_MOTION, RevealTitle } from "@/components/landin
 const MOSTRAR_PROXIMAMENTE: boolean = false;
 const PROXIMAMENTE = "Próximamente";
 
-const HERO_IMAGE = cursoHero.url;
+const HERO_IMAGE = fransuryYogaCurso;
 const WA_URL = getWhatsAppUrl("Hola Fransury, quiero información para inscribirme al Curso de Iniciación al Yoga.");
 const BOLD_MODULO = "https://checkout.bold.co/payment/LNK_FGBEX3L6X9";
 const BOLD_ANUAL = "https://checkout.bold.co/payment/LNK_XB1KU5ZXEA";
@@ -228,9 +228,9 @@ const CursoIniciacionYoga = () => {
 
       <main className="flex-grow">
         {/* 1) Hero */}
-        <section className="relative overflow-hidden min-h-[560px] md:min-h-[620px] flex items-center">
-          <RevealImage src={HERO_IMAGE} alt="Espacio sereno de práctica de yoga con mat, cojín y velas" eager
-            className="absolute inset-0" imgClassName="object-cover object-center" />
+        <section className="relative overflow-hidden min-h-[560px] md:min-h-[620px] flex items-center bg-brand-ink">
+          <RevealImage src={HERO_IMAGE} alt="Fransury González practicando yoga con bloques sobre un tapete de corcho" eager
+            className="absolute inset-0 md:left-1/2" imgClassName="object-cover object-[50%_25%]" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-ink via-brand-ink/85 to-brand-ink/50 md:via-brand-ink/70 md:to-brand-ink/5" />
           <motion.div initial={REDUCED_MOTION ? false : "hidden"} animate="show" variants={stagger(0.1)}
             className="relative w-full max-w-6xl mx-auto px-6 py-16 md:py-24 text-primary-foreground">
@@ -316,7 +316,7 @@ const CursoIniciacionYoga = () => {
         <section className="px-6 py-16 md:py-24 bg-brand-cream">
           <div className="max-w-5xl mx-auto grid min-[860px]:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center">
             <motion.div {...inView} variants={fadeUp} className="w-full max-w-[340px] min-[860px]:max-w-none mx-auto aspect-square min-[860px]:aspect-[4/5] overflow-hidden">
-              <img src={fransuryYogaCurso} alt="Fransury González, psicóloga y maestra de Kundalini Yoga" loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: "50% 30%" }} />
+              <img src={fransuryAcompana} alt="Fransury González" loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: "50% 20%" }} />
             </motion.div>
             <div className="space-y-6">
               <SectionHead center={false} eyebrow="Quién te acompaña" title="Fransury González" />
