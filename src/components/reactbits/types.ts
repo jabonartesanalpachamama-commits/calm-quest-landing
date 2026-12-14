@@ -7,5 +7,7 @@ export interface PhotoProgram {
   image?: string;
   imageSrcSet?: string;
   position?: string;
+  fit?: "cover" | "contain";
+  photoBg?: string;
   alt?: string;
 }

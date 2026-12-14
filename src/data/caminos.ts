@@ -8,7 +8,7 @@ export const PATH_PHOTOS = {
   individual: { image: individual, position: "object-[50%_20%]", alt: "Fransury González en su espacio de acompañamiento individual" },
   pareja: { image: pareja, imageSrcSet: `${parejaMobile} 900w, ${pareja} 1657w`, position: "object-center", alt: "Manos de una pareja entrelazadas" },
   yoga: { image: yoga, position: "object-[50%_20%]", alt: "Fransury González practicando yoga" },
-  curso: { image: curso, position: "object-[50%_30%]", alt: "Fransury González practicando yoga con bloques sobre un tapete de corcho" },
+  curso: { image: curso, position: "object-center", fit: "contain" as const, photoBg: "rgb(234 233 229)", alt: "Fransury González practicando yoga con bloques sobre un tapete de corcho" },
   ciclica: { image: "/sabiduria-ciclica-hero.webp", position: "object-center", alt: "Fotografía principal de Sabiduría Cíclica, Esencia Femenina" },
 };
 
