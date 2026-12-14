@@ -25,3 +25,5 @@
 - The unlinked noindex cover proposal reuses HomeSections without changing Home rendering; its header and CSS are route-local so experiments never restyle the live pages.
 
 - Home uses only the static index.html WebSite/Person/ProfessionalService graph, without a second Seo graph; why: duplicate business entities can contradict contact details.
+
+- CursoIniciacionYoga gates every unconfirmed fact (dates, durations, pending FAQs, module detail) behind the MOSTRAR_PROXIMAMENTE flag at the top of the page, and its FAQ JSON-LD is built from the visible list; why: unapproved data never ships and structured data matches the page.

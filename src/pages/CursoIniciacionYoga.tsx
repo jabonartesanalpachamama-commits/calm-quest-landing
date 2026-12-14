@@ -1,338 +1,436 @@
 import type React from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowDown, Book, Smile, Wind, MessageCircle, Home, BookOpen, FileText, Headphones, Flame, Users, Sprout, Compass, HeartPulse, Sparkles, Check } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import AiChatWidget from "@/components/AiChatWidget";
-import FloatingCTA from "@/components/FloatingCTA";
 import Header from "@/components/Header";
 import Seo from "@/components/Seo";
 import SiteFooter from "@/components/SiteFooter";
-import NextSteps from "@/components/NextSteps";
-import Quote from "@/components/landing/Quote";
-
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
 import cursoHero from "@/assets/curso-hero.png.asset.json";
+import fransuryAcompana from "@/assets/fransury-acompana.webp";
 import { RevealImage } from "@/components/landing/ScrollReveal";
-import { useRef } from "react";
-import { useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { fadeUp, inView, RevealTitle } from "@/components/landing";
+import { fadeUp, inView, REDUCED_MOTION, RevealTitle } from "@/components/landing";
 
-// Estructura "programa académico": hero de ancho completo con imagen de fondo.
-/** Número gigante de fondo con parallax suave. */
-const ModuleNumber = ({ num }: { num: string }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["30%", "-30%"]);
-  return <motion.span ref={ref} aria-hidden="true" style={reduce ? undefined : { y }} className="absolute -top-4 right-2 font-serif text-[8rem] leading-none text-brand-gold/20 select-none">{num}</motion.span>;
-};
+/**
+ * Datos por confirmar (fecha de inicio, duración de cada encuentro, tres preguntas frecuentes y el detalle del módulo 1).
+ * false: se ocultan. true: se muestran con la palabra «Próximamente».
+ */
+const MOSTRAR_PROXIMAMENTE: boolean = false;
+const PROXIMAMENTE = "Próximamente";
 
 const HERO_IMAGE = cursoHero.url;
-
-const BTN_SOLID = "inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-base font-semibold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 bg-[#795D64] hover:bg-[#6A5057] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2";
-const H2 = "font-serif text-3xl md:text-4xl font-semibold text-foreground";
 const WA_URL = getWhatsAppUrl("Hola Fransury, quiero información para inscribirme al Curso de Iniciación al Yoga.");
 const BOLD_MODULO = "https://checkout.bold.co/payment/LNK_FGBEX3L6X9";
 const BOLD_ANUAL = "https://checkout.bold.co/payment/LNK_XB1KU5ZXEA";
+const INSCRIPCION_ID = "curso-inscripcion";
 
-const MODULES = [
-  { num: "01", title: "Fundamentos y Despertar de la Conciencia", theme: "¿Qué es Kundalini Yoga y por qué emerge con fuerza en esta era?" },
-  { num: "02", title: "Las Herramientas del Kundalini Yoga", theme: "Cómo funciona el yoga y por qué transforma nuestra vida." },
-  { num: "03", title: "Anatomía Yóguica y Desarrollo Humano", theme: "Comprender la arquitectura energética del ser humano." },
-  { num: "04", title: "La Mente, las Emociones y la Transformación Interna", theme: "El yoga como tecnología para relacionarnos diferente con la mente." },
-  { num: "05", title: "Relaciones, Propósito y Estilo de Vida Consciente", theme: "Llevar el yoga fuera del mat." },
-  { num: "06", title: "Integración, Liderazgo Interior y Camino Espiritual", theme: "Habitar el Yoga como una práctica del día a día." },
+type Pendiente<T> = T & { porConfirmar?: boolean };
+const visibles = <T,>(items: Pendiente<T>[]) => items.filter((i) => MOSTRAR_PROXIMAMENTE || !i.porConfirmar);
+
+const DATOS = visibles([
+  { label: "Inicio", value: PROXIMAMENTE, porConfirmar: true },
+  { label: "Cada encuentro", value: PROXIMAMENTE, porConfirmar: true },
+  { label: "Ritmo", value: "Un módulo nuevo cada 2 meses" },
+  { label: "Grupo", value: "Grupo limitado, en vivo por internet" },
+]);
+
+const BENEFICIOS = [
+  { title: "Práctica en vivo conmigo", text: "en un grupo pequeño, por internet." },
+  { title: "Cada ejercicio explicado", text: "qué hacemos, cómo se hace y para qué sirve." },
+  { title: "Material para practicar en casa", text: "PDF, audios guiados y una bitácora." },
 ];
 
-const INVITES = [
-  "Comprender el yoga como camino de transformación interna",
-  "Explorar las herramientas del Kundalini Yoga",
-  "Profundizar en la relación con el cuerpo, la mente, la energía y el espíritu",
-  "Desarrollar una práctica consciente que pueda integrarse en la vida cotidiana",
+const MODULES: { num: string; title: string; desc: string; detail?: string }[] = [
+  { num: "01", title: "Fundamentos y despertar de la conciencia", desc: "Qué es el Kundalini Yoga y por qué lo practican hoy tantas personas.", detail: MOSTRAR_PROXIMAMENTE ? `Detalle del módulo: ${PROXIMAMENTE}` : undefined },
+  { num: "02", title: "Las herramientas del Kundalini Yoga", desc: "Los ejercicios, las respiraciones y las meditaciones del Kundalini Yoga, y cómo se hacen." },
+  { num: "03", title: "Anatomía yóguica y desarrollo humano", desc: "Cómo describe el yoga el cuerpo humano: la anatomía yóguica." },
+  { num: "04", title: "La mente, las emociones y la transformación interna", desc: "Qué le pasa a la mente y a las emociones cuando practicas, y cómo trabajar con ellas." },
+  { num: "05", title: "Relaciones, propósito y estilo de vida consciente", desc: "Cómo aplicar el yoga en tus relaciones, en tus decisiones y en tu rutina diaria." },
+  { num: "06", title: "Integración, liderazgo interior y camino espiritual", desc: "Repasamos los módulos anteriores y armamos una rutina para ti que puedas seguir en casa." },
 ];
 
-const ENCOUNTER = [
-  { icon: Book, text: "Enseñanza teórica" },
-  { icon: Smile, text: "Experiencia práctica de Kundalini Yoga" },
-  { icon: Wind, text: "Respiración, kriyas, mantra y meditación" },
-  { icon: MessageCircle, text: "Espacios de reflexión e integración" },
-  { icon: Home, text: "Práctica sugerida entre módulos" },
-  { icon: BookOpen, text: "Material de apoyo y profundización" },
+const RECIBES: { title: string; items: { text: string; note?: string }[] }[] = [
+  {
+    title: "En cada encuentro",
+    items: [
+      { text: "Explicación de lo que vamos a hacer y para qué" },
+      { text: "Práctica de Kundalini Yoga en vivo" },
+      { text: "Respiración, movimiento, mantras y meditación", note: "Los kriyas son secuencias de ejercicios con respiración." },
+      { text: "Un momento para conversar lo que viviste en la práctica" },
+    ],
+  },
+  {
+    title: "Para practicar entre un módulo y otro",
+    items: [
+      { text: "PDF de apoyo temático" },
+      { text: "Audio guiado de meditación o pranayama", note: "El pranayama son ejercicios de respiración." },
+      { text: "Una práctica diaria de 21 o 40 días" },
+      { text: "Una bitácora para anotar cómo te va" },
+      { text: "Grupo de acompañamiento (opcional)" },
+    ],
+  },
 ];
 
-const BETWEEN_MODULES = [
-  { icon: FileText, label: "PDF de apoyo temático" },
-  { icon: Headphones, label: "Audio de meditación o pranayama" },
-  { icon: Flame, label: "Práctica de 21 o 40 días" },
-  { icon: Book, label: "Bitácora de integración personal" },
-  { icon: Users, label: "Grupo de acompañamiento (opcional)" },
+const CIFRAS = [
+  { value: "+20", label: "años de autoconocimiento" },
+  { value: "+7", label: "años acompañando procesos terapéuticos" },
+  { value: "+8", label: "años de meditación diaria" },
 ];
 
-const FOR_WHOM = [
-  { icon: Sprout, tone: "bg-warm-mauve/40", title: "Principiantes en el camino", desc: "Si eres nuevo en el yoga y quieres comenzar desde los fundamentos con una guía progresiva y profunda." },
-  { icon: Compass, tone: "bg-warm-peach/60", title: "Practicantes que desean profundizar", desc: "Si ya tienes experiencia y buscas comprender más a fondo la filosofía, la anatomía yóguica y las herramientas del Kundalini Yoga." },
-  { icon: HeartPulse, tone: "bg-brand-cream", title: "Personas en búsqueda de bienestar", desc: "Si atraviesas estrés, ansiedad, desconexión o una búsqueda de sentido y quieres herramientas reales de transformación." },
-  { icon: Sparkles, tone: "bg-brand-gold/20", title: "Buscadores espirituales", desc: "Si sientes el llamado a explorar el desarrollo espiritual con disciplina, apertura y desde una tradición probada." },
+const FORMACION = [
+  "Profesorado de Kundalini Yoga, Happy Yoga Colombia, avalado por KRY International (2021)",
+  "Psicóloga, Universidad Cooperativa de Colombia (2009)",
+  "Terapeuta Transpersonal de Pareja (2024)",
 ];
 
-const PLAN_MODULO = ["Acceso completo al módulo en curso", "Material teórico y de apoyo", "Audio de meditación o pranayama", "Prácticas sugeridas entre encuentros"];
-const PLAN_ANUAL = ["Acceso asegurado a los 6 módulos", "Material teórico y de apoyo completo", "Prácticas de 21 o 40 días ininterrumpidas", "Proceso integrado a lo largo del año"];
+const PARA_TI = [
+  { title: "Nunca has hecho yoga", desc: "Empezamos desde lo básico y te explico cada ejercicio antes de hacerlo." },
+  { title: "Ya practicas y quieres entender más", desc: "Vemos con más detalle la filosofía, la anatomía yóguica y las técnicas del Kundalini Yoga." },
+  { title: "Quieres aprender en grupo", desc: "Es un grupo limitado por clase, con una maestra que te guía y te responde tus preguntas." },
+];
 
-const COURSE_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: "Curso de Iniciación al Yoga",
-  description: "Curso de iniciación al Kundalini Yoga: 6 módulos en un año con encuentros bimensuales, 100% virtual.",
-  provider: { "@type": "Person", name: "Fransury González" },
-  offers: [
-    { "@type": "Offer", name: "Pago por módulo", price: "220", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Anualidad", price: "990", priceCurrency: "USD" },
-  ],
+const PLAN_MODULO = ["Los encuentros en vivo del módulo", "PDF de apoyo del módulo", "Audio guiado de meditación o pranayama", "Prácticas sugeridas entre encuentros"];
+const PLAN_ANUAL = ["Tu lugar asegurado en los 6 módulos", "Todo el material de apoyo", "Prácticas diarias de 21 o 40 días", "Pago único para los 6 módulos"];
+
+const FAQS = visibles([
+  { q: "¿Y si nunca he hecho yoga?", a: "Sí puedes inscribirte. El curso empieza desde lo básico y está pensado tanto para quien comienza como para quien ya practica." },
+  { q: "¿Puedo tomar solo un módulo?", a: "Sí. Cada módulo se toma por separado y cuesta 220 USD. Si quieres los seis, pagas 990 USD en total." },
+  { q: "¿Puedo empezar por cualquier módulo?", a: PROXIMAMENTE, porConfirmar: true },
+  { q: "¿Cuándo empieza y cuánto dura cada encuentro?", a: PROXIMAMENTE, porConfirmar: true },
+  { q: "¿Y si no puedo conectarme a un encuentro?", a: PROXIMAMENTE, porConfirmar: true },
+  { q: "¿Cómo pago desde mi país?", a: "El botón de pago convierte automáticamente el valor a tu moneda local." },
+  { q: "¿Me devuelven el dinero si no puedo seguir?", a: "Una vez adquirido el programa no hay devoluciones. Si por fuerza mayor demostrable no puedes participar, tu lugar puede pasar a otra persona o aplazarse, con aprobación del equipo. Está en los términos y condiciones." },
+]);
+
+const JSONLD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: "Curso de Iniciación al Yoga",
+    description: "Curso de iniciación al Kundalini Yoga: 6 módulos en un año con encuentros bimensuales, 100% virtual.",
+    provider: { "@type": "Person", name: "Fransury González" },
+    offers: [
+      { "@type": "Offer", name: "Pago por módulo", price: "220", priceCurrency: "USD" },
+      { "@type": "Offer", name: "Anualidad", price: "990", priceCurrency: "USD" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+
+const stagger = (s = 0.08) => ({ show: { transition: { staggerChildren: s } } });
+
+const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2";
+const BTN = `inline-flex items-center justify-center min-h-[48px] px-6 py-3 text-center text-[11px] tracking-[0.24em] uppercase border transition-colors duration-500 ${FOCUS}`;
+const BTN_DARK = `${BTN} border-brand-ink bg-brand-ink text-primary-foreground hover:bg-transparent hover:text-brand-ink`;
+const BTN_OUTLINE = `${BTN} border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-primary-foreground`;
+const BTN_LIGHT = `${BTN} border-primary-foreground bg-primary-foreground text-brand-ink hover:bg-transparent hover:text-primary-foreground focus-visible:ring-offset-brand-ink`;
+const BTN_LIGHT_OUTLINE = `${BTN} border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-brand-ink focus-visible:ring-offset-brand-ink`;
+const EYEBROW = "block text-[11px] tracking-[0.3em] uppercase text-brand-mauve";
+const LINK = `underline underline-offset-4 decoration-brand-gold hover:text-brand-mauve ${FOCUS}`;
+
+const SectionHead = ({ eyebrow, title, sub, center = true }: { eyebrow: string; title: string; sub?: React.ReactNode; center?: boolean }) => (
+  <div className={`space-y-4 ${center ? "text-center max-w-3xl mx-auto" : ""}`}>
+    <span className={EYEBROW}>{eyebrow}</span>
+    <RevealTitle text={title} className="text-foreground" />
+    {sub && <p className="text-muted-foreground font-light">{sub}</p>}
+  </div>
+);
+
+const Bullets = ({ items, light = false }: { items: { text: string; note?: string }[]; light?: boolean }) => (
+  <ul className="space-y-4">
+    {items.map(({ text, note }) => (
+      <li key={text} className="flex items-start gap-3 text-left text-[15px] leading-relaxed">
+        <span aria-hidden="true" className="mt-[0.6em] w-1.5 h-1.5 shrink-0 bg-brand-gold" />
+        <span>
+          {text}
+          {note && <span className={`block mt-1 text-xs ${light ? "text-primary-foreground/90" : "text-muted-foreground"}`}>{note}</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Línea de tiempo de módulos. Solo los módulos con detalle aprobado se abren y cierran. */
+const ModulesTimeline = () => {
+  const [open, setOpen] = useState<string | null>("01");
+  return (
+    <motion.ol {...inView} variants={stagger()} className="relative max-w-3xl mx-auto">
+      <span aria-hidden="true" className="absolute left-[5px] top-3 bottom-3 w-px bg-brand-gold/60" />
+      {MODULES.map((m) => {
+        const isOpen = open === m.num;
+        const heading = (
+          <>
+            <span className="block text-[11px] tracking-[0.3em] text-brand-mauve">{m.num}</span>
+            <span className="block mt-2 text-foreground">{m.title}</span>
+          </>
+        );
+        return (
+          <motion.li key={m.num} variants={fadeUp} className="relative pl-9 md:pl-12 py-6 border-b border-border last:border-b-0">
+            <span aria-hidden="true" className="absolute left-0 top-[1.9rem] w-[11px] h-[11px] rounded-full bg-background border border-brand-gold" />
+            {m.detail ? (
+              <>
+                <h3>
+                  <button type="button" aria-expanded={isOpen} aria-controls={`modulo-${m.num}`} onClick={() => setOpen(isOpen ? null : m.num)}
+                    className={`w-full flex items-start justify-between gap-4 text-left uppercase font-light tracking-[inherit] min-h-[44px] ${FOCUS}`}>
+                    <span>{heading}</span>
+                    <span className="mt-1 shrink-0 w-9 h-9 grid place-items-center border border-brand-ink text-brand-ink">
+                      {isOpen ? <Minus aria-hidden="true" className="w-4 h-4" /> : <Plus aria-hidden="true" className="w-4 h-4" />}
+                      <span className="sr-only">{isOpen ? "Cerrar" : "Abrir"}</span>
+                    </span>
+                  </button>
+                </h3>
+                <p className="mt-3 text-muted-foreground font-light">{m.desc}</p>
+                <div id={`modulo-${m.num}`} hidden={!isOpen} className="mt-3 text-sm text-foreground">{m.detail}</div>
+              </>
+            ) : (
+              <>
+                <h3>{heading}</h3>
+                <p className="mt-3 text-muted-foreground font-light">{m.desc}</p>
+              </>
+            )}
+          </motion.li>
+        );
+      })}
+    </motion.ol>
+  );
 };
-
-const stagger = (s = 0.06) => ({ show: { transition: { staggerChildren: s } } });
 
 const CursoIniciacionYoga = () => {
   const { settings, palette } = useVisualSettings();
 
   const goInscripcion = (e: React.MouseEvent) => {
     e.preventDefault();
-    document.querySelector("#curso-inscripcion")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(INSCRIPCION_ID)?.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
   };
 
   return (
-    <div className={`min-h-screen ${palette.background} ${palette.foreground} relative flex flex-col pb-20 md:pb-0`}>
+    <div className={`min-h-screen ${palette.background} ${palette.foreground} relative flex flex-col overflow-x-clip pb-[calc(5rem+env(safe-area-inset-bottom))] min-[860px]:pb-0`}>
       <Seo
         title="Curso de Iniciación al Yoga online | SantoSha"
         description="Curso de iniciación al Kundalini Yoga con Fransury González: 6 módulos en un año con encuentros bimensuales, 100% virtual."
         path="/curso-iniciacion-yoga"
-        jsonLd={COURSE_JSONLD}
+        jsonLd={JSONLD}
       />
-      <FloatingCTA scrollTo="#curso-inscripcion" ctaText="Inscribirme" subText="Curso de iniciación al yoga" />
+      {/* El botón del asistente sube en móvil para no quedar encima de la barra fija de esta página. */}
+      <style>{`@media (max-width: 859px) {
+        .curso-chat .bottom-5 { bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important; }
+        .curso-chat .bottom-24, .curso-chat [class*="bottom-[5.5rem]"] { bottom: calc(10rem + env(safe-area-inset-bottom)) !important; }
+      }`}</style>
       <Header palette={palette} brandName={settings?.brandName} />
 
       <main className="flex-grow">
-        {/* HERO ancho completo */}
+        {/* 1) Hero */}
         <section className="relative overflow-hidden min-h-[560px] md:min-h-[620px] flex items-center">
           <RevealImage src={HERO_IMAGE} alt="Espacio sereno de práctica de yoga con mat, cojín y velas" eager
             className="absolute inset-0" imgClassName="object-cover object-center" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-ink via-brand-ink/85 to-brand-ink/50 md:via-brand-ink/70 md:to-brand-ink/5" />
-          <motion.div initial="hidden" animate="show" variants={stagger(0.1)}
-            className="relative w-full max-w-6xl mx-auto px-6 py-16 md:py-24 text-brand-cream">
+          <motion.div initial={REDUCED_MOTION ? false : "hidden"} animate="show" variants={stagger(0.1)}
+            className="relative w-full max-w-6xl mx-auto px-6 py-16 md:py-24 text-primary-foreground">
             <div className="max-w-xl space-y-6">
-              <motion.span variants={fadeUp} className="inline-flex px-4 py-1.5 text-[11px] font-semibold tracking-wider uppercase rounded-full border border-brand-cream/40">
-                Curso de iniciación · 6 módulos bimensuales
-              </motion.span>
-              <RevealTitle as="h1" text="Curso de Iniciación al Yoga" className="font-serif text-4xl md:text-6xl font-semibold leading-[1.05] text-brand-cream" />
-              <motion.p variants={fadeUp} className="text-lg md:text-xl text-brand-cream/90 leading-relaxed font-light">
-                Habitar el yoga como una práctica del día a día
+              <motion.span variants={fadeUp} className="block text-[11px] tracking-[0.3em] uppercase">Curso en vivo · 100 % virtual</motion.span>
+              <RevealTitle as="h1" text="Curso de iniciación al yoga" className="text-primary-foreground" />
+              <motion.p variants={fadeUp} className="text-lg font-light">
+                Aprende yoga y meditación paso a paso, en vivo, en una comunidad cercana y conmigo como tu maestra.
               </motion.p>
-              <motion.ul variants={fadeUp} className="flex flex-wrap gap-2 text-sm">
-                {["6 Módulos", "Encuentros Bimensuales", "Práctica Progresiva", "Material de Apoyo"].map((b) => (
-                  <li key={b} className="h-10 flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 bg-brand-cream/10 border border-brand-cream/30">
-                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-brand-gold" /> {b}
-                  </li>
-                ))}
-              </motion.ul>
-              <motion.div variants={fadeUp}>
-                <a href="#curso-inscripcion" onClick={goInscripcion}
-                  className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold bg-brand-cream text-brand-ink hover:scale-[1.02] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
-                  Quiero inscribirme
-                  <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" />
-                </a>
+              <motion.div variants={fadeUp} className="space-y-1 text-sm">
+                <p>6 módulos · Grupo limitado por clase · 100 % virtual</p>
+                <p>Puedes pagar por módulo o anualidad.</p>
+              </motion.div>
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 pt-2">
+                <a href={`#${INSCRIPCION_ID}`} onClick={goInscripcion} className={BTN_LIGHT}>Quiero inscribirme</a>
+                <Link to="/clase-gratuita" className={BTN_LIGHT_OUTLINE}>Probar una clase gratis</Link>
               </motion.div>
             </div>
           </motion.div>
         </section>
 
-        {/* Introducción en dos columnas */}
-        <section className="px-6 py-14 md:py-20">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-start">
-            <div className="space-y-6">
-              <RevealTitle text="Introducción del Curso" className={H2} />
-              <div className="space-y-5 text-foreground/80 leading-relaxed text-lg font-light">
-                <p>
-                  Vivimos en un tiempo de aceleración, exceso de estímulos, desconexión del cuerpo, ansiedad mental y búsqueda profunda de sentido. En medio de esta realidad, el <strong className="text-foreground font-semibold">Kundalini Yoga</strong> surge como una tecnología ancestral para recordar algo esencial: la capacidad humana de vivir con mayor conciencia, vitalidad, claridad y conexión espiritual.
-                </p>
-                <p>
-                  En este curso te propongo un recorrido progresivo por las bases filosóficas, prácticas y experienciales del Kundalini Yoga. El curso te invita a:
-                </p>
+        {/* 2) Franja de datos */}
+        <section aria-label="Datos del curso" className="bg-brand-cream border-y border-border px-6">
+          <dl className="max-w-6xl mx-auto flex flex-wrap justify-center">
+            {DATOS.map((d) => (
+              <div key={d.label} className="w-full sm:w-1/2 lg:w-1/4 px-4 py-7 text-center">
+                <dt className={EYEBROW}>{d.label}</dt>
+                <dd className="mt-2 text-[15px] text-foreground">{d.value}</dd>
               </div>
-              <motion.div {...inView} variants={stagger(0.15)} className="pt-4 space-y-1 font-serif text-xl md:text-2xl text-foreground">
-                <motion.p variants={fadeUp} className="italic font-light">Porque el yoga no ocurre únicamente en el mat.</motion.p>
-                <motion.p variants={fadeUp} className="italic font-light">Ocurre en cómo respiras. En cómo eliges.</motion.p>
-                <motion.p variants={fadeUp} className="italic font-light">En cómo sostienes tu energía.</motion.p>
-                <motion.p variants={fadeUp} className="font-semibold pt-1">En cómo habitas tu humanidad y tu espiritualidad.</motion.p>
-              </motion.div>
-            </div>
-            <motion.aside {...inView} variants={fadeUp} className="rounded-[2rem] bg-card border border-border/50 shadow-sm p-7 md:p-9 space-y-7">
-              <div className="space-y-4">
-                <h3 className="font-serif text-2xl font-semibold text-foreground">El curso te invita a:</h3>
-                <ul className="space-y-3">
-                  {INVITES.map((i) => (
-                    <li key={i} className="flex items-start gap-3 text-base text-foreground/90 leading-relaxed">
-                      <Check className="w-5 h-5 text-[#795D64] shrink-0 mt-0.5" /> {i}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-4 pt-6 border-t border-border/50">
-                <h3 className="font-serif text-2xl font-semibold text-foreground">Cada encuentro incluirá:</h3>
-                <ul className="grid sm:grid-cols-2 gap-3">
-                  {ENCOUNTER.map(({ icon: Icon, text }) => (
-                    <li key={text} className="flex items-start gap-3 text-sm text-foreground/90">
-                      <Icon className="w-5 h-5 text-[#795D64] shrink-0" /> {text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.aside>
-          </div>
+            ))}
+          </dl>
         </section>
 
-        {/* Módulos: rejilla / carrusel */}
-        <section className="py-24 md:py-36 bg-brand-cream">
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="text-center space-y-3 px-6">
-              <RevealTitle text="Los 6 Módulos del Curso" className={H2} />
-              <p className="text-muted-foreground font-light text-lg">Un recorrido progresivo a lo largo de un año, con encuentros bimensuales.</p>
+        {/* 3) Intro */}
+        <section className="px-6 py-16 md:py-24">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <div className="space-y-6">
+              <SectionHead center={false} eyebrow="Para quien quiere empezar" title="Aprende yoga desde cero y con acompañamiento semi personalizado" />
+              <motion.div {...inView} variants={fadeUp} className="border-l border-brand-gold pl-5 space-y-1 text-lg text-foreground">
+                <p>«Quiero hacer yoga, pero no sé por dónde empezar.»</p>
+                <p>«Empiezo y a la semana lo dejo.»</p>
+              </motion.div>
+              <motion.p {...inView} variants={fadeUp} className="text-muted-foreground font-light">
+                Este curso tiene 6 módulos y los puedes tomar por separado. Hay un módulo nuevo cada dos meses, con práctica en vivo conmigo y material para que practiques en casa entre un encuentro y otro.
+              </motion.p>
             </div>
-            <motion.ol {...inView} variants={stagger(0.08)}
-              className="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-6 pb-4 md:pb-0">
-              {MODULES.map((m) => (
-                <motion.li key={m.num} variants={fadeUp}
-                  className="relative snap-start shrink-0 w-[80%] sm:w-[55%] md:w-auto overflow-hidden rounded-3xl bg-card border border-border/50 p-7 min-h-[15rem] flex flex-col justify-end transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <ModuleNumber num={m.num} />
-                  <p className="relative text-xs font-semibold tracking-widest uppercase text-[#795D64]">Módulo {m.num} · Bimensual</p>
-                  <h3 className="relative mt-2 font-serif text-xl md:text-2xl font-semibold text-foreground leading-snug">{m.title}</h3>
-                  <p className="relative mt-2 text-base text-muted-foreground font-light leading-relaxed">{m.theme}</p>
+            <motion.ol {...inView} variants={stagger(0.1)} className="border-t border-border">
+              {BENEFICIOS.map((b, i) => (
+                <motion.li key={b.title} variants={fadeUp} className="flex items-start gap-5 py-6 border-b border-border">
+                  <span aria-hidden="true" className="font-serif text-4xl leading-none text-brand-gold w-8 shrink-0">{i + 1}</span>
+                  <p className="text-foreground"><strong className="font-semibold">{b.title}</strong> — {b.text}</p>
                 </motion.li>
               ))}
             </motion.ol>
           </div>
         </section>
 
-        {/* Recursos entre módulos */}
-        <section className="px-6 py-14 md:py-16 bg-brand-cream">
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="text-center space-y-3 max-w-3xl mx-auto">
-              <RevealTitle text="Recursos Entre Módulos" className={H2} />
-              <p className="text-muted-foreground font-light text-lg">
-                Porque el verdadero aprendizaje del Kundalini Yoga no ocurre cada dos meses. Ocurre en la repetición, la observación y la experiencia cotidiana.
+        {/* 4) Módulos */}
+        <section className="px-6 py-16 md:py-24 bg-brand-cream">
+          <div className="max-w-6xl mx-auto space-y-10">
+            <SectionHead eyebrow="El recorrido" title="Los 6 módulos del curso"
+              sub="Cada módulo se toma por separado. Sale uno nuevo cada dos meses. Toca cada uno para ver qué trabajamos." />
+            <ModulesTimeline />
+          </div>
+        </section>
+
+        {/* 5) Lo que recibes */}
+        <section className="px-6 py-16 md:py-24">
+          <div className="max-w-5xl mx-auto space-y-10">
+            <SectionHead eyebrow="Qué incluye" title="Lo que recibes" />
+            <motion.div {...inView} variants={stagger(0.1)} className="grid md:grid-cols-2 gap-6">
+              {RECIBES.map((c) => (
+                <motion.div key={c.title} variants={fadeUp} className="border border-brand-mauve/40 p-7 md:p-9 space-y-6">
+                  <h3 className="text-foreground">{c.title}</h3>
+                  <Bullets items={c.items} />
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* 6) Quién te acompaña */}
+        <section className="px-6 py-16 md:py-24 bg-brand-cream">
+          <div className="max-w-5xl mx-auto grid min-[860px]:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center">
+            <motion.div {...inView} variants={fadeUp} className="w-full max-w-[340px] min-[860px]:max-w-none mx-auto aspect-square min-[860px]:aspect-[4/5] overflow-hidden">
+              <img src={fransuryAcompana} alt="Fransury González" loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: "50% 20%" }} />
+            </motion.div>
+            <div className="space-y-6">
+              <SectionHead center={false} eyebrow="Quién te acompaña" title="Fransury González" />
+              <p className="text-muted-foreground font-light">
+                Soy Fransury, aunque quienes me conocen me dicen Sury. Soy psicóloga y maestra de Kundalini Yoga. En este curso yo misma te guío en cada encuentro.
               </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-5 border-y border-border py-6">
+                {CIFRAS.map((c) => (
+                  <li key={c.label}>
+                    <span className="block font-serif text-4xl leading-none text-brand-mauve">{c.value}</span>
+                    <span className="block mt-2 text-sm text-foreground leading-snug">{c.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <Bullets items={FORMACION.map((text) => ({ text }))} />
+              <Link to="/quien-soy" className={BTN_OUTLINE}>Conoce mi historia</Link>
             </div>
-            <motion.ul {...inView} variants={stagger()} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
-              {BETWEEN_MODULES.map(({ icon: Icon, label }) => (
-                <motion.li key={label} variants={fadeUp} className="flex flex-col items-center text-center gap-3">
-                  <span className="w-16 h-16 rounded-full bg-card border border-brand-gold/50 flex items-center justify-center">
-                    <Icon className="w-7 h-7 text-[#795D64]" strokeWidth={1.5} />
-                  </span>
-                  <span className="text-sm text-foreground/90 leading-snug">{label}</span>
+          </div>
+        </section>
+
+        {/* 7) ¿Es este curso para ti? */}
+        <section className="px-6 py-16 md:py-24">
+          <div className="max-w-6xl mx-auto space-y-10">
+            <SectionHead eyebrow="Para quién es" title="¿Es este curso para ti?" sub="Si empiezas o ya practicas, hay un lugar para ti." />
+            <motion.ul {...inView} variants={stagger(0.1)} className="grid md:grid-cols-3 gap-6">
+              {PARA_TI.map((p) => (
+                <motion.li key={p.title} variants={fadeUp} className="border border-brand-mauve/40 p-7 space-y-4">
+                  <h3 className="text-foreground">{p.title}</h3>
+                  <span aria-hidden="true" className="block w-10 h-px bg-brand-gold" />
+                  <p className="text-muted-foreground font-light">{p.desc}</p>
                 </motion.li>
               ))}
             </motion.ul>
           </div>
         </section>
 
-        <Quote variant="side" cite="— Como diría cualquier practicante después del día 17 de una práctica de 40 días">
-          "La disciplina primero negocia contigo… luego empieza a revelarte cosas."
-        </Quote>
-
-        {/* Para quién: 2x2 */}
-        <section className="px-6 py-14 md:py-16">
-          <div className="max-w-5xl mx-auto space-y-8">
-            <div className="text-center space-y-4">
-              <RevealTitle text="¿Para quién es este curso?" className={H2} />
-              <p className="max-w-3xl mx-auto text-muted-foreground font-light text-lg">
-                Este curso está dirigido tanto a personas nuevas en el camino del yoga como a practicantes que desean profundizar su comprensión y experiencia del Kundalini Yoga.
-              </p>
-            </div>
-            <motion.ul {...inView} variants={stagger(0.1)} className="grid md:grid-cols-2 gap-5">
-              {FOR_WHOM.map(({ icon: Icon, tone, title, desc }) => (
-                <motion.li key={title} variants={fadeUp} className={`${tone} rounded-3xl p-7 space-y-3`}>
-                  <span className="w-12 h-12 rounded-2xl bg-card/80 flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-[#795D64]" />
-                  </span>
-                  <p className="font-serif text-xl font-semibold text-foreground">{title}</p>
-                  <p className="text-base text-foreground/75 font-light leading-relaxed">{desc}</p>
-                </motion.li>
-              ))}
-            </motion.ul>
+        {/* 8) Cómo inscribirte */}
+        <section id={INSCRIPCION_ID} className="scroll-mt-24 px-6 py-16 md:py-24 bg-brand-cream">
+          <div className="max-w-4xl mx-auto space-y-10">
+            <SectionHead eyebrow="Tu inversión" title="Cómo inscribirte"
+              sub={<>Elige cómo pagar. El botón te muestra el valor en tu moneda local. Si prefieres probar antes, hay una <Link to="/clase-gratuita" className={LINK}>clase gratuita</Link>.</>} />
+            <motion.div {...inView} variants={stagger(0.1)} className="grid md:grid-cols-2 gap-6 items-stretch">
+              <motion.div variants={fadeUp} className="bg-card border border-brand-mauve/40 p-7 md:p-9 flex flex-col text-center">
+                <h3 className="text-foreground md:mt-8">Pagar por módulo</h3>
+                <span aria-hidden="true" className="block mx-auto w-10 h-px bg-brand-gold my-5" />
+                <p className="flex items-baseline justify-center gap-2 text-foreground">
+                  <span className="font-serif text-5xl">220</span><span className="text-xs tracking-[0.2em]">USD</span>
+                </p>
+                <p className="mt-4 text-sm text-muted-foreground md:min-h-[5.5rem]">Pagas un módulo cada vez, uno cada dos meses</p>
+                <div className="mt-6 flex-grow text-foreground"><Bullets items={PLAN_MODULO.map((text) => ({ text }))} /></div>
+                <a href={BOLD_MODULO} target="_blank" rel="noopener noreferrer" className={`${BTN_OUTLINE} mt-8 w-full`}>Inscribirme por módulo</a>
+              </motion.div>
+              <motion.div variants={fadeUp} className="bg-brand-mauve text-primary-foreground p-7 md:p-9 flex flex-col text-center">
+                <p className="mx-auto mb-4 border border-brand-gold bg-background text-brand-ink px-3 py-1 text-[10px] tracking-[0.28em] uppercase">Recomendado</p>
+                <h3>Pagar los 6 módulos juntos</h3>
+                <span aria-hidden="true" className="block mx-auto w-10 h-px bg-brand-gold my-5" />
+                <p className="flex items-baseline justify-center gap-2">
+                  <span className="font-serif text-5xl">990</span><span className="text-xs tracking-[0.2em]">USD</span>
+                </p>
+                <p className="mt-4 text-sm md:min-h-[5.5rem]">
+                  <del className="block"><span className="sr-only">Antes </span>1.320 USD</del>
+                  <strong className="block font-semibold">Ahorras 330 USD (25 %)</strong>
+                </p>
+                <div className="mt-6 flex-grow"><Bullets light items={PLAN_ANUAL.map((text) => ({ text }))} /></div>
+                <a href={BOLD_ANUAL} target="_blank" rel="noopener noreferrer" className={`${BTN_LIGHT} mt-8 w-full`}>Inscribirme a los 6 módulos</a>
+              </motion.div>
+            </motion.div>
+            <p className="text-center text-sm text-muted-foreground max-w-2xl mx-auto">
+              <strong className="font-semibold text-foreground">Cupos limitados.</strong> Una vez adquirido, no hay devoluciones. Si por fuerza mayor demostrable no puedes participar, tu lugar puede transferirse a otra persona o aplazarse con aprobación del equipo.{" "}
+              <Link to="/terminos-y-condiciones" className={`${LINK} text-foreground`}>Ver términos y condiciones</Link>
+            </p>
           </div>
         </section>
 
-        {/* Inversión: tabla comparativa */}
+        {/* 9) Preguntas frecuentes */}
+        <section className="px-6 py-16 md:py-24">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <SectionHead eyebrow="Preguntas frecuentes" title="Antes de inscribirte" />
+            <Accordion type="single" collapsible defaultValue="faq-0" className="w-full">
+              {FAQS.map((item, i) => (
+                <AccordionItem key={item.q} value={`faq-${i}`} className="border-border">
+                  <AccordionTrigger className="min-h-[44px] py-4 gap-4 text-left font-serif text-lg text-foreground hover:no-underline">{item.q}</AccordionTrigger>
+                  <AccordionContent className="text-base leading-relaxed text-muted-foreground">{item.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
 
-        <section id="inversion" className="px-4 md:px-6 py-24 md:py-36 bg-background">
-          <motion.div {...inView} variants={stagger(0.1)} className="max-w-4xl mx-auto space-y-8">
-            <div className="text-center space-y-3">
-              <RevealTitle text="Tu inversión" className={H2} />
-              <p className="text-muted-foreground font-light text-lg">Elige la modalidad que mejor se adapte a tu proceso.</p>
+        {/* 10) Cierre */}
+        <section className="px-6 py-16 md:py-24 bg-brand-ink text-primary-foreground text-center">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <RevealTitle text="¿Te quedó alguna duda?" className="text-primary-foreground" />
+            <p className="font-light">Escríbeme por WhatsApp y te respondo personalmente.</p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={BTN_LIGHT}>Escríbeme por WhatsApp</a>
+              <Link to="/clase-gratuita" className={BTN_LIGHT_OUTLINE}>Probar una clase gratis</Link>
             </div>
-            <motion.div variants={fadeUp} role="table" aria-label="Comparación de modalidades de pago"
-              className="grid grid-cols-2 rounded-3xl overflow-hidden border border-border/50 shadow-lg">
-              {/* Por módulo */}
-              <div role="rowgroup" className="bg-card flex flex-col">
-                <div className="p-4 md:p-8 text-center space-y-2 border-b border-border/50 min-h-[14rem] md:min-h-[13.5rem] flex flex-col justify-center">
-                  <h3 className="font-serif text-lg md:text-2xl font-semibold text-foreground">Pago por Módulo</h3>
-                  <p className="flex items-baseline justify-center gap-1 text-foreground"><span className="text-3xl md:text-5xl font-bold">220</span><span className="text-xs md:text-sm font-semibold">USD</span></p>
-                  <p className="text-xs md:text-sm text-muted-foreground">Pago bimensual por cada módulo</p>
-                </div>
-                {PLAN_MODULO.map((b) => (
-                  <div key={b} role="row" className="px-3 md:px-8 py-3 md:py-4 border-b border-border/40 text-xs md:text-sm text-foreground/85 flex items-start gap-2 min-h-[4.5rem] md:min-h-[3.75rem]">
-                    <Check className="w-4 h-4 text-[#795D64] shrink-0 mt-0.5" /> {b}
-                  </div>
-                ))}
-                <div className="p-3 md:p-6 mt-auto">
-                  <a href={BOLD_MODULO} target="_blank" rel="noopener noreferrer"
-                    className="block w-full py-3 px-2 text-center rounded-2xl font-bold text-xs md:text-sm bg-[#795D64] hover:bg-[#6A5057] text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">
-                    Inscribirme por Módulo
-                  </a>
-                </div>
-              </div>
-              {/* Anualidad */}
-              <div role="rowgroup" className="relative bg-[#795D64] text-white flex flex-col">
-                <div className="relative p-4 md:p-8 text-center space-y-2 border-b border-white/20 min-h-[14rem] md:min-h-[13.5rem] flex flex-col justify-center">
-                  <span className="mx-auto mb-1 px-2.5 py-1 rounded-full bg-brand-gold text-brand-ink text-[9px] md:text-[10px] font-bold uppercase tracking-widest">25% de descuento</span>
-                  <h3 className="font-serif text-lg md:text-2xl font-semibold">Anualidad</h3>
-                  <p className="flex items-baseline justify-center gap-1"><span className="text-3xl md:text-5xl font-bold">990</span><span className="text-xs md:text-sm font-semibold">USD</span></p>
-                  <p className="text-xs md:text-sm text-white/90">Ahorra y comprométete con tu formación completa</p>
-                </div>
-                {PLAN_ANUAL.map((b) => (
-                  <div key={b} role="row" className="px-3 md:px-8 py-3 md:py-4 border-b border-white/15 text-xs md:text-sm flex items-start gap-2 min-h-[4.5rem] md:min-h-[3.75rem]">
-                    <Check className="w-4 h-4 text-brand-cream shrink-0 mt-0.5" /> {b}
-                  </div>
-                ))}
-                <div className="p-3 md:p-6 mt-auto">
-                  <a href={BOLD_ANUAL} target="_blank" rel="noopener noreferrer"
-                    className="block w-full py-3 px-2 text-center rounded-2xl font-bold text-xs md:text-sm bg-brand-cream text-brand-ink hover:bg-brand-cream/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#795D64]">
-                    Inscribirme al Año Completo
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          </div>
         </section>
-
-        {/* Cierre */}
-        <section id="curso-inscripcion" className="scroll-mt-24 px-6 py-12 md:py-16">
-          <motion.div {...inView} variants={stagger(0.1)}
-            className="max-w-4xl mx-auto rounded-[2.5rem] bg-warm-mauve/40 px-6 py-12 text-center space-y-6">
-            <RevealTitle text="¿Quieres inscribirte? Escríbeme." className={H2} />
-            <motion.div variants={fadeUp}>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={BTN_SOLID}>
-                <MessageCircle className="w-5 h-5" /> Escríbeme por WhatsApp
-              </a>
-            </motion.div>
-            <p className="text-xs text-muted-foreground">Te respondo personalmente.</p>
-          </motion.div>
-        </section>
-
-        <NextSteps exclude="/curso-iniciacion-yoga" />
       </main>
 
       <SiteFooter palette={palette} />
-      <AiChatWidget pageSlug="curso-iniciacion-yoga" />
+
+      {/* 11) Barra fija inferior, solo móvil */}
+      <div className="min-[860px]:hidden fixed inset-x-0 bottom-0 z-40 bg-background border-t border-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
+        <p className="min-w-0 text-sm text-foreground !leading-snug">
+          <strong className="block font-semibold">Curso de iniciación</strong>
+          <span className="block text-xs text-muted-foreground">desde 220 USD por módulo</span>
+        </p>
+        <a href={`#${INSCRIPCION_ID}`} onClick={goInscripcion} className={`${BTN_DARK} shrink-0 !px-3 !tracking-[0.12em]`}>Quiero inscribirme</a>
+      </div>
+
+      <div className="curso-chat"><AiChatWidget pageSlug="curso-iniciacion-yoga" /></div>
     </div>
   );
 };
