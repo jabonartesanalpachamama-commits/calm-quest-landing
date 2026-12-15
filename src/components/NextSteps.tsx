@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const SPACES = [
-  { to: "/mi-proceso-individual", title: "Acompañamiento individual", line: "Psicoterapia 1 a 1 por videollamada." },
+  { to: "/mi-proceso-individual", title: "Acompañamiento individual", line: "Psicoterapia individual, virtual o presencial." },
   { to: "/proceso-de-pareja", title: "Proceso de pareja", line: "Un espacio para ambos." },
   { to: "/acompanamiento-individual", title: "Yoga y meditación 1:1", line: "Clases privadas a tu ritmo." },
   { to: "/curso-iniciacion-yoga", title: "Curso de iniciación", line: "Kundalini Yoga desde cero." },

@@ -17,6 +17,7 @@ import FreeClassDialog from "@/components/FreeClassDialog";
 import Header from "@/components/Header";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { useVisualSettings } from "@/hooks/useVisualSettings";
+import { POPUP_DELAY_MS, shouldShowFreeClassPopup } from "@/lib/freeClassPopup";
 import fransuryAcompana from "@/assets/fransury-acompana.webp";
 import heroPhoto from "@/assets/fransury-hero.webp";
 import { fadeUp, inView } from "@/components/landing";
@@ -85,11 +86,18 @@ const Hero = () => {
             Fransury<br />González
           </motion.h1>
           <Rule className="mx-auto md:mx-0 mt-8 mb-8" />
-          <motion.p variants={fadeUp} className="text-base md:text-[17px] text-foreground max-w-[36ch] mx-auto md:mx-0">
-            Quiero acompañarte a sanar experiencias difíciles y habitar una vida en mayor plenitud.
+          <motion.p variants={fadeUp} className="text-base md:text-[17px] text-foreground max-w-[46ch] mx-auto md:mx-0">
+            Soy psicóloga y maestra de yoga. Atiendo psicoterapia individual y de pareja, virtual o presencial en Medellín, y doy clases de yoga y meditación por videollamada.
           </motion.p>
-          <motion.div variants={fadeUp} className="pt-10">
-            <Link to="/programas" className={`${BTN_LINE} w-full sm:w-auto`}>Mira cómo te acompaño</Link>
+          <motion.div variants={fadeUp} className="pt-10 flex flex-col sm:flex-row sm:flex-wrap sm:justify-center md:justify-start lg:flex-nowrap lg:w-max gap-4">
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`${BTN_SOLID} min-h-[44px] w-full sm:w-auto`}>Escríbeme por WhatsApp</a>
+            <a href="#por-donde-empiezo" className={`${BTN_LINE} min-h-[44px] w-full sm:w-auto`}
+              onClick={(e) => {
+                const target = document.getElementById("por-donde-empiezo");
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+              }}>¿Por dónde empiezo?</a>
           </motion.div>
         </div>
       </motion.div>
@@ -115,16 +123,29 @@ const FreeClassPopup = ({ onStart }: { onStart: () => void }) => {
     let seen = false;
     try { seen = sessionStorage.getItem(POPUP_KEY) === "1"; } catch { /* sin storage */ }
     if (seen) return;
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= 0.35) {
-        setOpen(true);
-        try { sessionStorage.setItem(POPUP_KEY, "1"); } catch { /* sin storage */ }
-        window.removeEventListener("scroll", onScroll);
-      }
+    const startedAt = Date.now();
+    let timer: number | undefined;
+    const cleanup = () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+      if (timer !== undefined) window.clearTimeout(timer);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    function check() {
+      const show = shouldShowFreeClassPopup({
+        scrollY: window.scrollY,
+        viewportHeight: window.innerHeight,
+        pageHeight: document.documentElement.scrollHeight,
+        elapsedMs: Date.now() - startedAt,
+      });
+      if (!show) return;
+      setOpen(true);
+      try { sessionStorage.setItem(POPUP_KEY, "1"); } catch { /* sin storage */ }
+      cleanup();
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    timer = window.setTimeout(check, POPUP_DELAY_MS);
+    return cleanup;
   }, []);
   useEffect(() => {
     if (!open) return;
@@ -143,12 +164,12 @@ const FreeClassPopup = ({ onStart }: { onStart: () => void }) => {
             className={`absolute top-2.5 right-2.5 w-11 h-11 inline-flex items-center justify-center text-brand-cream hover:text-brand-cream ${FOCUS}`}>
             <X className="w-5 h-5" />
           </button>
-          <span className="block text-[10px] uppercase tracking-[0.35em] text-brand-cream">Entrada Gratuita</span>
-          <p id="popup-clase-titulo" className="font-serif text-xl md:text-2xl font-normal mt-3 pr-8 leading-snug">¿Sufres de ansiedad o agotamiento mental?</p>
-          <p className="text-sm text-brand-cream font-light mt-2 leading-relaxed">Una clase online de 30 minutos donde aprendes una técnica somática para ayudar a calmar tu sistema nervioso.</p>
+          <span className="block text-[10px] uppercase tracking-[0.35em] text-brand-cream">Clase gratuita</span>
+          <p id="popup-clase-titulo" className="font-serif text-xl md:text-2xl font-normal mt-3 pr-8 leading-snug">Una clase de yoga en video, gratis</p>
+          <p className="text-sm text-brand-cream font-light mt-2 leading-relaxed">Respiración, movimiento y meditación guiados. Puedes hacerla sin haber practicado yoga antes.</p>
           <button type="button" onClick={() => { setOpen(false); onStart(); }}
             className={`mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm tracking-[0.1em] uppercase font-medium bg-brand-cream text-brand-ink hover:bg-card transition-colors ${FOCUS}`}>
-            <PlayCircle className="w-5 h-5" strokeWidth={1.5} /> Comenzar Clase Maestra
+            <PlayCircle className="w-5 h-5" strokeWidth={1.5} /> Ver la clase
           </button>
         </motion.aside>
       )}
@@ -184,7 +205,7 @@ const Companion = () => {
             Soy facilitadora de procesos de conciencia y una eterna estudiante de la psique y el alma humana.
           </motion.p>
           <motion.p variants={fadeUp} className="mt-5 text-base text-muted-foreground">
-            Mi propósito es acompañarte a <GoldLine>transformar el significado de lo que has vivido</GoldLine>. Lo haremos integrando el yoga, como medicina ancestral, y la integración de algunos factores psicológicos, para que aprendas a <GoldLine>regular tu sistema nervioso</GoldLine> y vivas una vida tranquila y feliz.
+            Mi propósito es acompañarte a <GoldLine>transformar el significado de lo que has vivido</GoldLine>. En psicoterapia entendemos por qué te pasa lo que te pasa, y el yoga, como medicina ancestral, y la respiración me sirven de apoyo para trabajar también con el cuerpo.
           </motion.p>
           <motion.div variants={fadeUp} className="pt-10">
             <Link to="/quien-soy" className={BTN_LINE}>Conoce mi historia</Link>
@@ -197,7 +218,7 @@ const Companion = () => {
 
 /* ───────────── ¿Por dónde empiezo? ───────────── */
 const StartSelector = () => (
-  <section aria-labelledby="empiezo-titulo" className="bg-background px-6 py-24 md:py-40">
+  <section id="por-donde-empiezo" aria-labelledby="empiezo-titulo" className="scroll-mt-24 bg-background px-6 py-24 md:py-40">
     <div className="max-w-6xl mx-auto">
       <motion.div {...inView} variants={fadeUp} className="text-center">
         <h2 id="empiezo-titulo" className="text-foreground">¿Por dónde empiezo?</h2>

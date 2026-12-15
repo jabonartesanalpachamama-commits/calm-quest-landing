@@ -43,8 +43,8 @@ const NIYAMA_CARDS = [
 
 const LINKS = [
   { icon: User, title: "Quién es Sury", desc: "Conoce el camino detrás del método", href: "/quien-soy" },
-  { icon: User, title: "Mi Proceso Individual", desc: "Psicoterapia individual · 100% Virtual", href: "/mi-proceso-individual" },
-  { icon: Users, title: "Proceso de Pareja", desc: "Psicoterapia de Pareja · 100% Virtual", href: "/proceso-de-pareja" },
+  { icon: User, title: "Mi Proceso Individual", desc: "Psicoterapia individual · Virtual o presencial en Medellín", href: "/mi-proceso-individual" },
+  { icon: Users, title: "Proceso de Pareja", desc: "Psicoterapia de pareja · Virtual o presencial en Medellín", href: "/proceso-de-pareja" },
   { icon: Leaf, title: "Cultivar Mi Bienestar", desc: "Kundalini Yoga · Programas y Acompañamiento", href: "/cultivar-bienestar" },
 ];
 

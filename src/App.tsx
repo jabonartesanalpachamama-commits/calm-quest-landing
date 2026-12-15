@@ -30,8 +30,8 @@ import Programas from "./pages/Programas";
 import Testimonios from "./pages/Testimonios";
 import PropuestaPortada from "./pages/PropuestaPortada";
 
-/** Rutas con el lenguaje editorial (.lux). Clase gratuita, admin y páginas del CMS quedan fuera. */
-const LUX_PATHS = ["/propuesta-portada", "/", "/programas", "/blog", "/curso-iniciacion-yoga", "/quien-soy", "/filosofia", "/acompanamiento-individual",
+/** Rutas con el lenguaje editorial (.lux). Admin y páginas del CMS quedan fuera. */
+const LUX_PATHS = ["/propuesta-portada", "/", "/programas", "/clase-gratuita", "/blog", "/curso-iniciacion-yoga", "/quien-soy", "/filosofia", "/acompanamiento-individual",
   "/mi-proceso-individual", "/proceso-de-pareja", "/cultivar-bienestar", "/terminos-y-condiciones", "/sabiduria-ciclica-esencia-femenina", "/testimonios"];
 const ThemeScope = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();

@@ -5,7 +5,7 @@
 - Editable site lists (e.g. participaciones logos) live in src/data/*.ts; why: content changes in one place without touching components.
 - Public review blocks use the ordered featured subset in data/resenas; Testimonios groups the full dataset and both reuse ReviewCapture with a scrollable enlargement dialog; why: original screenshots remain the source of credibility and mobile readers can enlarge them without transcriptions.
 - Framed reviews share ResenaImage's fixed-aspect contain wrapper and switch instantly without depth under reduced motion; why: original screenshots remain unaltered.
-- Site-wide editorial theme lives in the `.lux` CSS scope (index.css), applied by ThemeScope in App.tsx to an allow-list of routes; why: CMS writes vars on :root, and clase gratuita / admin must keep their own look.
+- Site-wide editorial theme lives in the `.lux` CSS scope (index.css), applied by ThemeScope in App.tsx to an allow-list of routes; why: CMS writes vars on :root, and admin must keep its own look (clase gratuita now uses the shared Header and .lux scope in all three variants).
 - Every public landing (including Sabiduría Cíclica) uses components/Header + SiteFooter; LegacyHeader is unused; why: one centered-logo header with identical scroll behaviour.
 - ScrollFillText is static unless `animated` is passed; why: word-by-word lighting is reserved for one section.
 

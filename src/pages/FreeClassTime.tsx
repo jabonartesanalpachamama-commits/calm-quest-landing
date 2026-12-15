@@ -1,38 +1,13 @@
 import { useState, useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import {
-  VisualIdentity,
-  COLOR_PALETTES,
-  getLocalSettings,
-  applyCssVariablesForPalette,
-  applyFontPair,
-} from "@/lib/CmsFallbackData";
+import { Link } from "react-router-dom";
+import Header from "@/components/Header";
+import Seo from "@/components/Seo";
+import { useVisualSettings } from "@/hooks/useVisualSettings";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import santoshaLogo from "@/assets/santosha-logo.webp";
-import { Timer, Lightbulb, MessageCircle, Star, User, Leaf, HeartHandshake } from "lucide-react";
+import { Timer, Lightbulb, MessageCircle, Star } from "lucide-react";
 
 const FreeClassTime = () => {
-  const [settings, setSettings] = useState<VisualIdentity>(() => getLocalSettings());
-
-  useEffect(() => {
-    const loadSettings = async () => {
-      let activeSettings = getLocalSettings();
-      try {
-        const { data } = await supabase.from("cms_settings").select("*");
-        if (data && data.length > 0) {
-          const parsed = data.find((item) => item.key === "visual_identity")?.value;
-          if (parsed) activeSettings = parsed as unknown as VisualIdentity;
-        }
-      } catch { /* use local fallback */ }
-      applyCssVariablesForPalette(activeSettings.palette);
-      applyFontPair(activeSettings.fontFamily);
-      setSettings(activeSettings);
-    };
-    loadSettings();
-  }, []);
-
-  const palette = COLOR_PALETTES[settings?.palette] || COLOR_PALETTES.menta;
+  const { settings, palette } = useVisualSettings();
 
     const [timeLeft, setTimeLeft] = useState(900); // 15 minutes in seconds
 
@@ -50,19 +25,14 @@ const FreeClassTime = () => {
     };
 
     return (
-        <main className={`min-h-screen ${palette.background} ${palette.foreground} flex flex-col items-center px-4 py-8 md:py-12`}>
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="flex justify-center mb-8 md:mb-12"
-            >
-                <img
-                    src={santoshaLogo}
-                    alt="SantoSha Logo"
-                    className="h-20 md:h-24 w-auto"
-                />
-            </motion.div>
+        <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Seo
+        title="Clase de yoga gratis en video | SantoSha"
+        description="Una clase de yoga en video, gratis. Respiración, movimiento y meditación guiados. Puedes hacerla sin haber practicado yoga antes."
+        path="/clase-gratuita"
+      />
+      <Header palette={palette} brandName={settings?.brandName} />
+      <main className="flex-grow flex flex-col items-center px-4 py-8 md:py-12">
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -75,7 +45,7 @@ const FreeClassTime = () => {
                         Tu Clase Gratuita
                     </h1>
                     <p className="text-muted-foreground text-lg">
-                        ¡Felicidades! Ya tienes acceso a esta herramienta de transformación.
+                        Aquí está tu clase gratuita.
                     </p>
                 </div>
 
@@ -135,7 +105,7 @@ const FreeClassTime = () => {
                             <div>
                                 <h3 className="font-semibold text-lg md:text-xl mb-2">AR</h3>
                                 <p className="text-muted-foreground leading-relaxed">
-                                    Representa el <span className="font-semibold text-foreground">aspecto creativo infinito de Dios</span>, conectando con la abundancia, la prosperidad y el poder de la creación para manifestar oportunidades, eliminar bloqueos y atraer riqueza, ya sea material o espiritual, mediante la vibración y la contracción del punto del ombligo.
+                                    Representa el aspecto creativo infinito. Se vibra contrayendo el punto del ombligo.
                                 </p>
                             </div>
                         </div>
@@ -150,12 +120,10 @@ const FreeClassTime = () => {
                     className="mt-12 bg-card rounded-2xl p-8 md:p-10 border border-border/60"
                 >
                     <h2 className="font-serif text-2xl md:text-3xl font-semibold text-center mb-4">
-                        ¿Listo para transformar tu vida?
+                        Si te gustó la clase
                     </h2>
                     <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
-                        Esta clase es solo el comienzo. Descubre el programa completo de Kundalini Yoga
-                        y lleva tu práctica al siguiente nivel con meditaciones guiadas, kriyas poderosos
-                        y una comunidad de apoyo.
+                        Con el Curso de iniciación al yoga practicas en vivo conmigo, en un grupo pequeño, con un módulo nuevo cada dos meses.
                     </p>
 
                     <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-8 flex items-center justify-center gap-3">
@@ -165,44 +133,16 @@ const FreeClassTime = () => {
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8 mb-10">
-                        <div className="text-center">
-                            <div className="w-14 h-14 border border-primary/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <User className="w-6 h-6 text-primary" />
-                            </div>
-                            <h3 className="font-semibold mb-2">Práctica Diaria</h3>
-                            <p className="text-sm text-muted-foreground">Acceso a meditaciones y kriyas exclusivos</p>
-                        </div>
-                        <div className="text-center">
-                            <div className="w-14 h-14 border border-primary/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Leaf className="w-6 h-6 text-primary" />
-                            </div>
-                            <h3 className="font-semibold mb-2">Transformación</h3>
-                            <p className="text-sm text-muted-foreground">Reduce el estrés y mejora tu claridad mental</p>
-                        </div>
-                        <div className="text-center">
-                            <div className="w-14 h-14 border border-primary/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <HeartHandshake className="w-6 h-6 text-primary" />
-                            </div>
-                            <h3 className="font-semibold mb-2">Comunidad</h3>
-                            <p className="text-sm text-muted-foreground">Conecta con otros practicantes</p>
-                        </div>
-                    </div>
-
                     <div className="text-center">
-                        <a href="https://wa.me/573105679517" target="_blank" rel="noopener noreferrer">
-                            <Button size="lg" className="text-lg px-10 py-6 w-full md:w-auto">
-                                Quiero el Programa Completo
-                            </Button>
-                        </a>
-                        <p className="text-sm text-muted-foreground mt-4">
-                            Plazas limitadas • Acceso inmediato
-                        </p>
+                        <Link to="/curso-iniciacion-yoga" className="inline-flex items-center justify-center min-h-[44px] w-full md:w-auto px-9 py-4 border border-brand-mauve bg-brand-mauve text-primary-foreground text-[11px] tracking-[0.3em] uppercase hover:bg-brand-ink hover:border-brand-ink transition-colors duration-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-gold focus-visible:ring-offset-4">
+              Conocer el curso
+            </Link>
                     </div>
                 </motion.div>
             </motion.div>
         </main>
-    );
+    </div>
+  );
 };
 
 export default FreeClassTime;
