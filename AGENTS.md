@@ -28,3 +28,6 @@
 
 - CursoIniciacionYoga gates every unconfirmed fact (dates, durations, pending FAQs, module detail) behind the MOSTRAR_PROXIMAMENTE flag at the top of the page, and its FAQ JSON-LD is built from the visible list; why: unapproved data never ships and structured data matches the page.
 - CMS page public reads require published IS TRUE at the database layer while the existing admin policy retains draft access; why: client filters cannot protect unpublished content.
+
+- ProgramPhoto fit "cover-when-wide" covers only frames at least 16:9 wide and otherwise contains over photoBg (edge-tone gradients for the course photo); why: the horizontal course photo must never lose the feet, and no current card frame is that wide.
+- The course hero overlays text on the photo only from 1280px, with vw-scaled spacing and title; below that the photo is a 16:9 block above the text; why: narrower heroes cannot hold the text on the wall area without covering the pose.
