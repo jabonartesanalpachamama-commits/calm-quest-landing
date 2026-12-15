@@ -87,7 +87,7 @@ const Hero = () => {
           </motion.h1>
           <Rule className="mx-auto md:mx-0 mt-8 mb-8" />
           <motion.p variants={fadeUp} className="text-base md:text-[17px] text-foreground max-w-[46ch] mx-auto md:mx-0">
-            Soy psicóloga y maestra de yoga. Atiendo psicoterapia individual y de pareja, virtual o presencial en Medellín, y doy clases de yoga y meditación por videollamada.
+            Quiero acompañarte a sanar experiencias difíciles y habitar una vida consciente en mayor plenitud.
           </motion.p>
           <motion.div variants={fadeUp} className="pt-10 flex flex-col sm:flex-row sm:flex-wrap sm:justify-center md:justify-start lg:flex-nowrap lg:w-max gap-4">
             <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`${BTN_SOLID} min-h-[44px] w-full sm:w-auto`}>Escríbeme por WhatsApp</a>
