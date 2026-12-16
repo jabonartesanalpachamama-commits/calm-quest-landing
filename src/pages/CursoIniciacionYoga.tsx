@@ -124,7 +124,7 @@ const BTN_OUTLINE = `${BTN} border-brand-ink text-brand-ink hover:bg-brand-ink h
 const BTN_LIGHT = `${BTN} border-primary-foreground bg-primary-foreground text-brand-ink hover:bg-transparent hover:text-primary-foreground focus-visible:ring-offset-brand-ink`;
 const BTN_LIGHT_OUTLINE = `${BTN} border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-brand-ink focus-visible:ring-offset-brand-ink`;
 const EYEBROW = "block text-[11px] tracking-[0.3em] uppercase";
-const LINK = `underline underline-offset-4 decoration-brand-gold ${FOCUS}`;
+const LINK = `inline-flex md:inline items-center min-h-[44px] md:min-h-0 underline underline-offset-4 decoration-brand-gold ${FOCUS}`;
 
 const useMedia = (query: string) => {
   const [match, setMatch] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
@@ -169,7 +169,7 @@ const WordsTitle = ({ text, className = "" }: { text: string; className?: string
 );
 
 const SectionHead = ({ eyebrow, title, sub, center = true, light = false }: { eyebrow: string; title: string; sub?: React.ReactNode; center?: boolean; light?: boolean }) => (
-  <motion.div {...view} variants={cascade(0.1)} className={`space-y-4 ${center ? "text-center max-w-3xl mx-auto" : ""}`}>
+  <motion.div {...view} variants={cascade(0.1)} className={`space-y-2 md:space-y-4 ${center ? "text-center max-w-3xl mx-auto" : ""}`}>
     <motion.span variants={rise} className={`${EYEBROW} ${light ? "text-primary-foreground" : "text-brand-mauve"}`}>{eyebrow}</motion.span>
     <motion.h2 variants={rise} className={light ? "text-primary-foreground" : "text-foreground"}>{title}</motion.h2>
     {sub && <motion.p variants={rise} className={`font-light ${light ? "text-primary-foreground" : "text-muted-foreground"}`}>{sub}</motion.p>}
@@ -178,7 +178,7 @@ const SectionHead = ({ eyebrow, title, sub, center = true, light = false }: { ey
 
 /** Lista con viñeta dorada; cada línea entra escalonada cuando un ancestro la anima. */
 const Bullets = ({ items, light = false }: { items: Item[]; light?: boolean }) => (
-  <ul className="space-y-4">
+  <ul className="space-y-1 md:space-y-4">
     {items.map(({ text, note }) => (
       <motion.li key={text} variants={rise} className="flex items-start gap-3 text-left text-[15px] leading-relaxed">
         <span aria-hidden="true" className="mt-[0.6em] w-1.5 h-1.5 shrink-0 bg-brand-gold" />
@@ -202,7 +202,7 @@ const DrawnBorder = ({ tone = "bg-brand-mauve/40" }: { tone?: string }) => (
 );
 
 /** Franja de transición suave entre dos fondos. */
-const Fade = ({ className }: { className: string }) => <div aria-hidden="true" className={`h-16 md:h-24 bg-gradient-to-b ${className}`} />;
+const Fade = ({ className }: { className: string }) => <div aria-hidden="true" className={`h-6 md:h-24 bg-gradient-to-b ${className}`} />;
 
 /** Filete dorado de progreso de lectura, pegado bajo el encabezado. */
 const ReadingProgress = () => {
@@ -219,7 +219,7 @@ const ModuleItem = ({ m, dimmed, onActive }: { m: (typeof MODULOS)[number]; dimm
   const active = useInView(ref, { margin: "-42% 0px -42% 0px" });
   useEffect(() => { onActive(m.num, active); }, [active, m.num, onActive]);
   return (
-    <motion.li ref={ref} variants={rise} className="relative pl-9 md:pl-12 py-6 border-b border-border last:border-b-0">
+    <motion.li ref={ref} variants={rise} className="relative pl-9 md:pl-12 py-2 md:py-6 border-b border-border last:border-b-0">
       <span aria-hidden="true" className={`absolute left-0 top-[1.9rem] w-[11px] h-[11px] rounded-full border border-brand-gold transition-colors duration-500 ${active ? "bg-brand-gold" : "bg-background"}`} />
       <div className={`text-foreground transition-opacity duration-500 ease-out motion-reduce:transition-none ${dimmed ? "opacity-70" : "opacity-100"}`}>
         <h3>
@@ -249,9 +249,9 @@ const ModulesTimeline = () => {
   );
 };
 
-const Price = ({ value }: { value: number }) => (
+export const Price = ({ value }: { value: number }) => (
   <p className="flex items-baseline justify-center gap-2">
-    <span className="font-serif text-5xl"><CountUp to={value} /></span><span className="text-xs tracking-[0.2em]">USD</span>
+    <span className="font-serif text-5xl">{value}</span><span className="text-xs tracking-[0.2em]">USD</span>
   </p>
 );
 
@@ -347,9 +347,9 @@ const CursoIniciacionYoga = () => {
         </section>
 
         {/* 3) Intro */}
-        <section className="px-6 py-16 md:py-24 bg-gradient-to-b from-brand-cream to-background">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            <div className="space-y-6">
+        <section className="px-6 py-14 md:py-24 bg-gradient-to-b from-brand-cream to-background">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-start">
+            <div className="space-y-4 md:space-y-6">
               <SectionHead center={false} eyebrow="Para quien quiere empezar" title="Aprende yoga desde cero e integra esta disciplina a tu vida diaria" />
               <motion.p {...view} variants={rise} className="text-muted-foreground font-light">
                 Este curso tiene 6 módulos y los puedes tomar por separado. Hay un módulo nuevo cada dos meses, con práctica en vivo conmigo y material para que practiques en casa entre un encuentro y otro.
@@ -361,7 +361,7 @@ const CursoIniciacionYoga = () => {
             </div>
             <motion.ol {...view} variants={cascade(0.14)} className="border-t border-border">
               {BENEFICIOS.map((b, i) => (
-                <motion.li key={b.title} variants={rise} className="flex items-start gap-5 py-6 border-b border-border">
+                <motion.li key={b.title} variants={rise} className="flex items-start gap-5 py-2 md:py-6 border-b border-border">
                   <span aria-hidden="true" className="font-serif text-4xl leading-none text-brand-gold w-8 shrink-0">{i + 1}</span>
                   <p className="text-foreground">
                     <strong className="block font-semibold">{b.title}</strong>
@@ -374,13 +374,13 @@ const CursoIniciacionYoga = () => {
         </section>
 
         {/* 4) ¿Es este curso para ti? */}
-        <section className="px-6 py-16 md:py-24 bg-gradient-to-b from-background to-brand-cream">
-          <div className="max-w-6xl mx-auto space-y-10">
+        <section className="px-6 py-14 md:py-24 bg-gradient-to-b from-background to-brand-cream">
+          <div className="max-w-6xl mx-auto space-y-4 md:space-y-10">
             <SectionHead eyebrow="Para quién es" title="¿Es este curso para ti?" sub="Si nunca hiciste yoga, o ya practicas y quieres entender qué haces." />
-            <motion.ul {...view} variants={cascade(0.12)} className="grid md:grid-cols-3 gap-6">
+            <motion.ul {...view} variants={cascade(0.12)} className="grid md:grid-cols-3 gap-3 md:gap-6">
               {PARA_TI.map((p) => (
                 <motion.li key={p.title} variants={rise} className="flex">
-                  <div className="group w-full bg-background border border-brand-mauve/40 p-7 space-y-4 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-brand-gold hover:shadow-[0_10px_26px_hsl(var(--brand-ink)/0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="group w-full bg-background border border-brand-mauve/40 px-7 py-2 md:p-7 space-y-2 md:space-y-4 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-brand-gold hover:shadow-[0_10px_26px_hsl(var(--brand-ink)/0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <h3 className="text-foreground">{p.title}</h3>
                     <span aria-hidden="true" className="block w-10 h-px bg-brand-gold transition-[width] duration-700 ease-out group-hover:w-24 motion-reduce:transition-none" />
                     <p className="text-muted-foreground font-light">{p.desc}</p>
@@ -392,8 +392,8 @@ const CursoIniciacionYoga = () => {
         </section>
 
         {/* 5) Módulos */}
-        <section className="px-6 py-16 md:py-24 bg-brand-cream">
-          <div className="max-w-6xl mx-auto space-y-10">
+        <section className="px-6 py-14 md:py-24 bg-brand-cream">
+          <div className="max-w-6xl mx-auto space-y-4 md:space-y-10">
             <SectionHead eyebrow="El recorrido" title="Los 6 módulos del curso"
               sub="Cada módulo se toma por separado. Sale uno nuevo cada dos meses." />
             <motion.p {...view} variants={rise} className="max-w-3xl mx-auto border-y border-brand-gold/70 py-4 text-center text-[15px] text-foreground">
@@ -404,14 +404,14 @@ const CursoIniciacionYoga = () => {
         </section>
 
         {/* 6) Lo que recibes */}
-        <section className="px-6 py-16 md:py-24 bg-gradient-to-b from-brand-cream to-background">
-          <div className="max-w-5xl mx-auto space-y-10">
+        <section className="px-6 py-14 md:py-24 bg-gradient-to-b from-brand-cream to-background">
+          <div className="max-w-5xl mx-auto space-y-4 md:space-y-10">
             <SectionHead eyebrow="Qué incluye" title="Lo que recibes" />
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-3 md:gap-6">
               {RECIBES.map((c) => (
                 <motion.div key={c.title} {...view} variants={cascade(0.09)} className={`relative ${c.wide ? "md:col-span-2" : ""}`}>
                   <DrawnBorder />
-                  <div className="p-7 md:p-9 space-y-6">
+                  <div className="px-7 py-2 md:p-9 space-y-4 md:space-y-6">
                     <motion.h3 variants={rise} className="text-foreground">{c.title}</motion.h3>
                     <Bullets items={c.items} />
                   </div>
@@ -422,14 +422,14 @@ const CursoIniciacionYoga = () => {
         </section>
 
         {/* 7) Quién te acompaña */}
-        <section className="px-6 py-16 md:py-24 bg-gradient-to-b from-background to-brand-cream">
-          <div className="max-w-5xl mx-auto grid min-[860px]:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-start">
+        <section className="px-6 py-14 md:py-24 bg-gradient-to-b from-background to-brand-cream">
+          <div className="max-w-5xl mx-auto grid min-[860px]:grid-cols-[2fr_3fr] gap-6 md:gap-14 items-start">
             <motion.div {...view} variants={rise} className="w-full max-w-[340px] min-[860px]:max-w-none mx-auto aspect-square min-[860px]:aspect-[4/5] overflow-hidden min-[860px]:sticky min-[860px]:top-28">
               <img src={fransuryAcompana} alt="Fransury González" loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: "50% 20%" }} />
             </motion.div>
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
               <SectionHead center={false} eyebrow="Quién te acompaña" title="Fransury González" />
-              <motion.div {...view} variants={cascade(0.1)} className="space-y-6">
+              <motion.div {...view} variants={cascade(0.1)} className="space-y-4 md:space-y-6">
                 <motion.p variants={rise} className="text-muted-foreground font-light">
                   Soy Fransury, aunque quienes me conocen me dicen Sury. Soy psicóloga y maestra de Kundalini Yoga. En este curso yo misma te guío en cada encuentro.
                 </motion.p>
@@ -450,23 +450,23 @@ const CursoIniciacionYoga = () => {
 
         {/* 8) Inversión, sobre ciruela */}
         <Fade className="from-brand-cream to-brand-ink" />
-        <section id={INSCRIPCION_ID} className="scroll-mt-24 px-6 py-16 md:py-24 bg-brand-ink text-primary-foreground">
-          <div className="max-w-4xl mx-auto space-y-10">
+        <section id={INSCRIPCION_ID} className="scroll-mt-24 px-6 py-14 md:py-24 bg-brand-ink text-primary-foreground">
+          <div className="max-w-4xl mx-auto space-y-4 md:space-y-10">
             <SectionHead light eyebrow="Tu inversión" title="Cómo inscribirte"
               sub={<>Elige cómo pagar. El botón te muestra el valor en tu moneda local. Si prefieres probar antes, hay una <Link to="/clase-gratuita" className={`${LINK} focus-visible:ring-offset-brand-ink`}>clase gratuita</Link>.</>} />
-            <motion.div {...view} variants={cascade(0.12)} className="grid md:grid-cols-2 gap-6 items-stretch">
-              <motion.div variants={rise} className="bg-background text-foreground p-7 md:p-9 flex flex-col text-center">
+            <motion.div {...view} variants={cascade(0.12)} className="grid md:grid-cols-2 gap-3 md:gap-6 items-stretch">
+              <motion.div variants={rise} className="bg-background text-foreground px-7 py-2 md:p-9 flex flex-col text-center">
                 <h3 className="md:mt-8">Pagar por módulo</h3>
-                <span aria-hidden="true" className="block mx-auto w-10 h-px bg-brand-gold my-5" />
+                <span aria-hidden="true" className="block mx-auto w-10 h-px bg-brand-gold my-3 md:my-5" />
                 <Price value={PRECIO_MODULO} />
                 <p className="mt-4 text-sm text-muted-foreground md:min-h-[5.5rem]">Pagas un módulo cada vez, uno cada dos meses</p>
-                <div className="mt-6 flex-grow"><Bullets items={PLAN_MODULO.map((text) => ({ text }))} /></div>
-                <a href={BOLD_MODULO} target="_blank" rel="noopener noreferrer" className={`${BTN_OUTLINE} mt-8 w-full`}>Inscribirme por módulo</a>
+                <div className="mt-4 md:mt-6 flex-grow"><Bullets items={PLAN_MODULO.map((text) => ({ text }))} /></div>
+                <a href={BOLD_MODULO} target="_blank" rel="noopener noreferrer" className={`${BTN_OUTLINE} mt-4 md:mt-8 w-full`}>Inscribirme por módulo</a>
               </motion.div>
-              <motion.div variants={rise} className="bg-brand-mauve text-primary-foreground border border-brand-gold p-7 md:p-9 flex flex-col text-center">
+              <motion.div variants={rise} className="bg-brand-mauve text-primary-foreground border border-brand-gold px-7 py-2 md:p-9 flex flex-col text-center">
                 <p className="mx-auto mb-4 border border-brand-gold bg-background text-brand-ink px-3 py-1 text-[10px] tracking-[0.28em] uppercase">Recomendado</p>
                 <h3>Pagar los 6 módulos juntos</h3>
-                <span aria-hidden="true" className="block mx-auto w-10 h-px bg-brand-gold my-5" />
+                <span aria-hidden="true" className="block mx-auto w-10 h-px bg-brand-gold my-3 md:my-5" />
                 <Price value={PRECIO_ANUAL} />
                 <p className="mt-4 text-sm md:min-h-[5.5rem]">
                   <del className="block"><span className="sr-only">Antes </span>{miles(PRECIO_SIN_DESCUENTO)} USD</del>
@@ -477,8 +477,8 @@ const CursoIniciacionYoga = () => {
                     </strong>
                   </span>
                 </p>
-                <div className="mt-6 flex-grow"><Bullets light items={PLAN_ANUAL.map((text) => ({ text }))} /></div>
-                <a href={BOLD_ANUAL} target="_blank" rel="noopener noreferrer" className={`${BTN_LIGHT} mt-8 w-full focus-visible:ring-offset-brand-mauve`}>Inscribirme a los 6 módulos</a>
+                <div className="mt-4 md:mt-6 flex-grow"><Bullets light items={PLAN_ANUAL.map((text) => ({ text }))} /></div>
+                <a href={BOLD_ANUAL} target="_blank" rel="noopener noreferrer" className={`${BTN_LIGHT} mt-4 md:mt-8 w-full focus-visible:ring-offset-brand-mauve`}>Inscribirme a los 6 módulos</a>
               </motion.div>
             </motion.div>
             <p className="text-center text-sm max-w-2xl mx-auto">
@@ -490,8 +490,8 @@ const CursoIniciacionYoga = () => {
         <Fade className="from-brand-ink to-background" />
 
         {/* 9) Preguntas frecuentes */}
-        <section className="px-6 py-16 md:py-24">
-          <div className="max-w-3xl mx-auto space-y-8">
+        <section className="px-6 py-14 md:py-24">
+          <div className="max-w-3xl mx-auto space-y-4 md:space-y-8">
             <SectionHead eyebrow="Preguntas frecuentes" title="Antes de inscribirte" />
             <Accordion type="single" collapsible defaultValue="faq-0" className="w-full">
               {FAQS.map((item, i) => (
@@ -506,8 +506,8 @@ const CursoIniciacionYoga = () => {
 
         {/* 10) Cierre */}
         <Fade className="from-background to-brand-ink" />
-        <section className="px-6 py-16 md:py-24 bg-brand-ink text-primary-foreground text-center">
-          <motion.div {...view} variants={cascade(0.1)} className="max-w-2xl mx-auto space-y-6">
+        <section className="px-6 py-14 md:py-24 bg-brand-ink text-primary-foreground text-center">
+          <motion.div {...view} variants={cascade(0.1)} className="max-w-2xl mx-auto space-y-4 md:space-y-6">
             <motion.h2 variants={rise} className="text-primary-foreground">¿Te quedó alguna duda?</motion.h2>
             <motion.p variants={rise} className="font-light">Escríbeme por WhatsApp y te respondo personalmente.</motion.p>
             <motion.div variants={rise} className="flex flex-col sm:flex-row justify-center gap-3 pt-2">

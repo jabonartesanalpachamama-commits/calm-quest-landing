@@ -33,3 +33,5 @@
 - [x] Update only the six requested contact/SEO files; seven structured contact tests pass, Home has one graph, QuienSoy identity and therapy FAQs/footer verified on mobile without overflow or runtime errors. Commit without publishing.
 
 - [x] Rebuild only /curso-iniciacion-yoga with the approved 11-section structure and literal copy, pending data hidden behind MOSTRAR_PROXIMAMENTE=false, page-local mobile bar; verified 390/1280 without overflow or runtime errors. No publishing.
+
+- [x] Curso: mantener título aprobado, precios fijos desde el primer render, controles propios >=44px en móvil y reducir solo espacios verticales; verificado a 390/1414, altura móvil 10.440px, cinco pruebas aprobadas, sin publicar.
