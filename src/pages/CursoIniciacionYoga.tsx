@@ -350,7 +350,7 @@ const CursoIniciacionYoga = () => {
         <section className="px-6 py-16 md:py-24 bg-gradient-to-b from-brand-cream to-background">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div className="space-y-6">
-              <SectionHead center={false} eyebrow="Para quien quiere empezar" title="Aprende yoga desde cero y yo te guío en cada postura" />
+              <SectionHead center={false} eyebrow="Para quien quiere empezar" title="Aprende yoga desde cero e integra esta disciplina a tu vida diaria" />
               <motion.p {...view} variants={rise} className="text-muted-foreground font-light">
                 Este curso tiene 6 módulos y los puedes tomar por separado. Hay un módulo nuevo cada dos meses, con práctica en vivo conmigo y material para que practiques en casa entre un encuentro y otro.
               </motion.p>

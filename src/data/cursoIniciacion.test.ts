@@ -13,6 +13,8 @@ describe("Curso de Iniciación al Yoga", () => {
   it("muestra seis módulos; el sexto queda por confirmar mientras no tenga fechas", () => {
     expect(MODULOS).toHaveLength(6);
     expect(MODULOS[0].fechas).toBe("19, 20 y 21 de febrero de 2027");
+    expect(MODULO6_FECHAS).toBeNull();
+    expect(MODULO6_PENDIENTE).toBe("Enero de 2028 · fechas por confirmar");
     expect(MODULOS[5].fechas).toBe(MODULO6_FECHAS ?? MODULO6_PENDIENTE);
   });
 
